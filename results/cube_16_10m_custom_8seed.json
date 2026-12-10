@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "model_name": "W0",
+  "protocol": {
+    "fixed_seeds": [
+      42,
+      100,
+      2024
+    ],
+    "blind_seeds": [
+      1279456,
+      9347396,
+      4106720,
+      4105037,
+      6174731
+    ],
+    "episodes_per_seed": 50,
+    "tasks_per_benchmark": 5,
+    "official_benchmarks_episodes": 1200,
+    "note": "Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "total_eval_episodes": 3600
+  },
+  "benchmark": {
+    "id": "cube_16_10m",
+    "name": "16-Cube Stress Extension (10M Fine-Tune from 8-Cube)",
+    "short_name": "16-Cube (10M FT)",
+    "env_name": "cube-hexadecuple-play-v0",
+    "is_official_ogbench": false,
+    "data_label": "10M custom undirected play (fine-tuned from 8-Cube checkpoint; outside official OGBench)",
+    "horizon_steps": 3000,
+    "n_entities": 16,
+    "entity_label": "cubes",
+    "baseline_note": "Custom stress frontier fine-tuned from 8-Cube; 12.15/16 cubes matched across 400 episodes",
+    "summary": {
+      "all": {
+        "n_seeds": 8,
+        "sr_mean": 26.0,
+        "sr_std": 2.62,
+        "sr_min": 22.0,
+        "sr_max": 28.0,
+        "sr_ci95_t": [
+          23.81,
+          28.19
+        ],
+        "pooled_ok": 104,
+        "pooled_n": 400,
+        "pooled_wilson_ci95": [
+          21.94,
+          30.51
+        ],
+        "mean_matched": 12.145,
+        "coll_mean_pct": 66.25,
+        "solve_steps_mean": 1570.0,
+        "per_task": {
+          "T1": {
+            "mean": 83.75,
+            "std": 11.88
+          },
+          "T2": {
+            "mean": 36.25,
+            "std": 11.88
+          },
+          "T3": {
+            "mean": 1.25,
+            "std": 3.54
+          },
+          "T4": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "T5": {
+            "mean": 8.75,
+            "std": 6.41
+          }
+        },
+        "sr_at_1500_mean": 13.25,
+        "sr_at_2000_mean": 16.25,
+        "sr_at_3000_mean": 26.0
+      },
+      "fixed_3": {
+        "n_seeds": 3,
+        "sr_mean": 25.33,
+        "sr_std": 3.06,
+        "sr_min": 22.0,
+        "sr_max": 28.0,
+        "sr_ci95_t": [
+          17.74,
+          32.92
+        ],
+        "pooled_ok": 38,
+        "pooled_n": 150,
+        "pooled_wilson_ci95": [
+          19.05,
+          32.85
+        ],
+        "mean_matched": 12.027,
+        "coll_mean_pct": 66.67,
+        "solve_steps_mean": 1396.3,
+        "per_task": {
+          "T1": {
+            "mean": 90.0,
+            "std": 10.0
+          },
+          "T2": {
+            "mean": 26.67,
+            "std": 5.77
+          },
+          "T3": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "T4": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "T5": {
+            "mean": 10.0,
+            "std": 10.0
+          }
+        },
+        "sr_at_1500_mean": 14.67,
+        "sr_at_2000_mean": 17.33,
+        "sr_at_3000_mean": 25.33
+      },
+      "blind_5": {
+        "n_seeds": 5,
+        "sr_mean": 26.4,
+        "sr_std": 2.61,
+        "sr_min": 22.0,
+        "sr_max": 28.0,
+        "sr_ci95_t": [
+          23.16,
+          29.64
+        ],
+        "pooled_ok": 66,
+        "pooled_n": 250,
+        "pooled_wilson_ci95": [
+          21.32,
+          32.19
+        ],
+        "mean_matched": 12.216,
+        "coll_mean_pct": 66.0,
+        "solve_steps_mean": 1674.2,
+        "per_task": {
+          "T1": {
+            "mean": 80.0,
+            "std": 12.25
+          },
+          "T2": {
+            "mean": 42.0,
+            "std": 10.95
+          },
+          "T3": {
+            "mean": 2.0,
+            "std": 4.47
+          },
+          "T4": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "T5": {
+            "mean": 8.0,
+            "std": 4.47
+          }
+        },
+        "sr_at_1500_mean": 12.4,
+        "sr_at_2000_mean": 15.6,
+        "sr_at_3000_mean": 26.4
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "split": "fixed",
+        "sr_pct": 28.0,
+        "n_solved": 14,
+        "n_eps": 50,
+        "mean_matched": 12.16,
+        "coll_pct": 62.0,
+        "solve_steps": 1419.0,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 30.0,
+          "T3": 0.0,
+          "T4": 0.0,
+          "T5": 10.0
+        },
+        "sr_at_1500_pct": 16.0,
+        "sr_at_2000_pct": 18.0,
+        "sr_at_3000_pct": 28.0
+      },
+      {
+        "seed": 100,
+        "split": "fixed",
+        "sr_pct": 22.0,
+        "n_solved": 11,
+        "n_eps": 50,
+        "mean_matched": 11.74,
+        "coll_pct": 70.0,
+        "solve_steps": 1169.6,
+        "per_task": {
+          "T1": 80.0,
+          "T2": 30.0,
+          "T3": 0.0,
+          "T4": 0.0,
+          "T5": 0.0
+        },
+        "sr_at_1500_pct": 16.0,
+        "sr_at_2000_pct": 20.0,
+        "sr_at_3000_pct": 22.0
+      },
+      {
+        "seed": 2024,
+        "split": "fixed",
+        "sr_pct": 26.0,
+        "n_solved": 13,
+        "n_eps": 50,
+        "mean_matched": 12.18,
+        "coll_pct": 68.0,
+        "solve_steps": 1600.4,
+        "per_task": {
+          "T1": 90.0,
+          "T2": 20.0,
+          "T3": 0.0,
+          "T4": 0.0,
+          "T5": 20.0
+        },
+        "sr_at_1500_pct": 12.0,
+        "sr_at_2000_pct": 14.0,
+        "sr_at_3000_pct": 26.0
+      },
+      {
+        "seed": 1279456,
+        "split": "blind",
+        "sr_pct": 28.0,
+        "n_solved": 14,
+        "n_eps": 50,
+        "mean_matched": 11.94,
+        "coll_pct": 66.0,
+        "solve_steps": 1747.3,
+        "per_task": {
+          "T1": 80.0,
+          "T2": 60.0,
+          "T3": 0.0,
+          "T4": 0.0,
+          "T5": 0.0
+        },
+        "sr_at_1500_pct": 12.0,
+        "sr_at_2000_pct": 16.0,
+        "sr_at_3000_pct": 28.0
+      },
+      {
+        "seed": 9347396,
+        "split": "blind",
+        "sr_pct": 26.0,
+        "n_solved": 13,
+        "n_eps": 50,
+        "mean_matched": 12.32,
+        "coll_pct": 66.0,
+        "solve_steps": 1748.9,
+        "per_task": {
+          "T1": 80.0,
+          "T2": 40.0,
+          "T3": 0.0,
+          "T4": 0.0,
+          "T5": 10.0
+        },
+        "sr_at_1500_pct": 12.0,
+        "sr_at_2000_pct": 14.0,
+        "sr_at_3000_pct": 26.0
+      },
+      {
+        "seed": 4106720,
+        "split": "blind",
+        "sr_pct": 28.0,
+        "n_solved": 14,
+        "n_eps": 50,
+        "mean_matched": 12.16,
+        "coll_pct": 60.0,
+        "solve_steps": 1635.3,
+        "per_task": {
+          "T1": 90.0,
+          "T2": 40.0,
+          "T3": 0.0,
+          "T4": 0.0,
+          "T5": 10.0
+        },
+        "sr_at_1500_pct": 12.0,
+        "sr_at_2000_pct": 16.0,
+        "sr_at_3000_pct": 28.0
+      },
+      {
+        "seed": 4105037,
+        "split": "blind",
+        "sr_pct": 28.0,
+        "n_solved": 14,
+        "n_eps": 50,
+        "mean_matched": 12.26,
+        "coll_pct": 68.0,
+        "solve_steps": 1438.8,
+        "per_task": {
+          "T1": 90.0,
+          "T2": 40.0,
+          "T3": 0.0,
+          "T4": 0.0,
+          "T5": 10.0
+        },
+        "sr_at_1500_pct": 16.0,
+        "sr_at_2000_pct": 20.0,
+        "sr_at_3000_pct": 28.0
+      },
+      {
+        "seed": 6174731,
+        "split": "blind",
+        "sr_pct": 22.0,
+        "n_solved": 11,
+        "n_eps": 50,
+        "mean_matched": 12.4,
+        "coll_pct": 70.0,
+        "solve_steps": 1800.7,
+        "per_task": {
+          "T1": 60.0,
+          "T2": 30.0,
+          "T3": 10.0,
+          "T4": 0.0,
+          "T5": 10.0
+        },
+        "sr_at_1500_pct": 10.0,
+        "sr_at_2000_pct": 12.0,
+        "sr_at_3000_pct": 22.0
+      }
+    ]
+  }
+}

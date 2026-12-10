@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "model_name": "W0",
+  "protocol": {
+    "fixed_seeds": [
+      42,
+      100,
+      2024
+    ],
+    "blind_seeds": [
+      1279456,
+      9347396,
+      4106720,
+      4105037,
+      6174731
+    ],
+    "episodes_per_seed": 50,
+    "tasks_per_benchmark": 5,
+    "official_benchmarks_episodes": 1200,
+    "note": "Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "total_eval_episodes": 3600
+  },
+  "benchmark": {
+    "id": "cube_4_1m",
+    "name": "4-Cube Manipulation (1M Play)",
+    "short_name": "4-Cube (1M)",
+    "env_name": "cube-quadruple-play-v0",
+    "is_official_ogbench": true,
+    "data_label": "1M pure offline play",
+    "horizon_steps": 1000,
+    "n_entities": 4,
+    "entity_label": "cubes",
+    "baseline_note": "100x less data than 100M DQC (T4 = 50.0%)",
+    "summary": {
+      "all": {
+        "n_seeds": 8,
+        "sr_mean": 89.75,
+        "sr_std": 1.28,
+        "sr_min": 88.0,
+        "sr_max": 92.0,
+        "sr_ci95_t": [
+          88.68,
+          90.82
+        ],
+        "pooled_ok": 359,
+        "pooled_n": 400,
+        "pooled_wilson_ci95": [
+          86.39,
+          92.35
+        ],
+        "mean_matched": 3.775,
+        "coll_mean_pct": 4.75,
+        "solve_steps_mean": 368.4,
+        "per_task": {
+          "T1": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T2": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T3": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T4": {
+            "mean": 50.0,
+            "std": 7.56
+          },
+          "T5": {
+            "mean": 98.75,
+            "std": 3.54
+          }
+        }
+      },
+      "fixed_3": {
+        "n_seeds": 3,
+        "sr_mean": 90.0,
+        "sr_std": 0.0,
+        "sr_min": 90.0,
+        "sr_max": 90.0,
+        "sr_ci95_t": [
+          90.0,
+          90.0
+        ],
+        "pooled_ok": 135,
+        "pooled_n": 150,
+        "pooled_wilson_ci95": [
+          84.16,
+          93.85
+        ],
+        "mean_matched": 3.78,
+        "coll_mean_pct": 6.0,
+        "solve_steps_mean": 362.5,
+        "per_task": {
+          "T1": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T2": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T3": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T4": {
+            "mean": 53.33,
+            "std": 5.77
+          },
+          "T5": {
+            "mean": 96.67,
+            "std": 5.77
+          }
+        }
+      },
+      "blind_5": {
+        "n_seeds": 5,
+        "sr_mean": 89.6,
+        "sr_std": 1.67,
+        "sr_min": 88.0,
+        "sr_max": 92.0,
+        "sr_ci95_t": [
+          87.52,
+          91.68
+        ],
+        "pooled_ok": 224,
+        "pooled_n": 250,
+        "pooled_wilson_ci95": [
+          85.2,
+          92.8
+        ],
+        "mean_matched": 3.772,
+        "coll_mean_pct": 4.0,
+        "solve_steps_mean": 371.9,
+        "per_task": {
+          "T1": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T2": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T3": {
+            "mean": 100.0,
+            "std": 0.0
+          },
+          "T4": {
+            "mean": 48.0,
+            "std": 8.37
+          },
+          "T5": {
+            "mean": 100.0,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "split": "fixed",
+        "sr_pct": 90.0,
+        "n_solved": 45,
+        "n_eps": 50,
+        "mean_matched": 3.78,
+        "coll_pct": 8.0,
+        "solve_steps": 358.3,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 50.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 100,
+        "split": "fixed",
+        "sr_pct": 90.0,
+        "n_solved": 45,
+        "n_eps": 50,
+        "mean_matched": 3.74,
+        "coll_pct": 4.0,
+        "solve_steps": 366.6,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 60.0,
+          "T5": 90.0
+        }
+      },
+      {
+        "seed": 2024,
+        "split": "fixed",
+        "sr_pct": 90.0,
+        "n_solved": 45,
+        "n_eps": 50,
+        "mean_matched": 3.82,
+        "coll_pct": 6.0,
+        "solve_steps": 362.7,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 50.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 1279456,
+        "split": "blind",
+        "sr_pct": 92.0,
+        "n_solved": 46,
+        "n_eps": 50,
+        "mean_matched": 3.86,
+        "coll_pct": 4.0,
+        "solve_steps": 375.1,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 60.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 9347396,
+        "split": "blind",
+        "sr_pct": 88.0,
+        "n_solved": 44,
+        "n_eps": 50,
+        "mean_matched": 3.76,
+        "coll_pct": 0.0,
+        "solve_steps": 376.1,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 40.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 4106720,
+        "split": "blind",
+        "sr_pct": 90.0,
+        "n_solved": 45,
+        "n_eps": 50,
+        "mean_matched": 3.76,
+        "coll_pct": 4.0,
+        "solve_steps": 360.7,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 50.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 4105037,
+        "split": "blind",
+        "sr_pct": 90.0,
+        "n_solved": 45,
+        "n_eps": 50,
+        "mean_matched": 3.8,
+        "coll_pct": 4.0,
+        "solve_steps": 390.6,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 50.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 6174731,
+        "split": "blind",
+        "sr_pct": 88.0,
+        "n_solved": 44,
+        "n_eps": 50,
+        "mean_matched": 3.68,
+        "coll_pct": 8.0,
+        "solve_steps": 356.9,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 40.0,
+          "T5": 100.0
+        }
+      }
+    ]
+  }
+}

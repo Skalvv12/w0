@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "model_name": "W0",
+  "protocol": {
+    "fixed_seeds": [
+      42,
+      100,
+      2024
+    ],
+    "blind_seeds": [
+      1279456,
+      9347396,
+      4106720,
+      4105037,
+      6174731
+    ],
+    "episodes_per_seed": 50,
+    "tasks_per_benchmark": 5,
+    "official_benchmarks_episodes": 1200,
+    "note": "Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "total_eval_episodes": 3600
+  },
+  "benchmark": {
+    "id": "zs_cube_2_official",
+    "name": "8-Cube Zero-Shot -> 2-Cube (Official OGBench)",
+    "short_name": "Zero-Shot 2-Cube",
+    "env_name": "cube-double-play-v0",
+    "is_official_ogbench": true,
+    "data_label": "0 steps (frozen 8-Cube 5M)",
+    "horizon_steps": 500,
+    "n_entities": 2,
+    "entity_label": "2 cubes (frozen 8-Cube weights)",
+    "baseline_note": "Official OGBench zero-shot transfer; strict 0/2 T2-T5: 94.38% (302/320).",
+    "summary": {
+      "all": {
+        "n_seeds": 8,
+        "sr_mean": 95.5,
+        "sr_std": 2.33,
+        "sr_ci95_t": [
+          93.55,
+          97.45
+        ],
+        "pooled_ok": 382,
+        "pooled_n": 400,
+        "pooled_wilson_ci95": [
+          93.0,
+          97.13
+        ],
+        "t2_to_t5_sr_mean": 94.38,
+        "cubes_mean": 1.93
+      },
+      "fixed": {
+        "n_seeds": 3,
+        "sr_mean": 95.33,
+        "sr_std": 1.15
+      },
+      "blind": {
+        "n_seeds": 5,
+        "sr_mean": 95.6,
+        "sr_std": 2.97
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "split": "fixed",
+        "sr_pct": 96.0,
+        "n_solved": 48,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 90.0,
+          "T5": 90.0
+        }
+      },
+      {
+        "seed": 100,
+        "split": "fixed",
+        "sr_pct": 94.0,
+        "n_solved": 47,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 80.0,
+          "T5": 90.0
+        }
+      },
+      {
+        "seed": 2024,
+        "split": "fixed",
+        "sr_pct": 96.0,
+        "n_solved": 48,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 80.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 1279456,
+        "split": "blind",
+        "sr_pct": 92.0,
+        "n_solved": 46,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 80.0,
+          "T5": 80.0
+        }
+      },
+      {
+        "seed": 9347396,
+        "split": "blind",
+        "sr_pct": 94.0,
+        "n_solved": 47,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 70.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 4106720,
+        "split": "blind",
+        "sr_pct": 96.0,
+        "n_solved": 48,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 80.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 4105037,
+        "split": "blind",
+        "sr_pct": 96.0,
+        "n_solved": 48,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 80.0,
+          "T5": 100.0
+        }
+      },
+      {
+        "seed": 6174731,
+        "split": "blind",
+        "sr_pct": 100.0,
+        "n_solved": 50,
+        "n_eps": 50,
+        "per_task": {
+          "T1": 100.0,
+          "T2": 100.0,
+          "T3": 100.0,
+          "T4": 100.0,
+          "T5": 100.0
+        }
+      }
+    ]
+  }
+}
