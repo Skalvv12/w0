@@ -409,17 +409,82 @@ def apply_pose_jitter(obs: np.ndarray, n_cubes: int, sigma_cm: float, rng: np.ra
 # ---------------------------------------------------------------------------
 # Stock OGBench 1.2.2 Dynamic-N Cube & Custom 4x6 Lights-Out Environments
 # ---------------------------------------------------------------------------
-def make_official_env(env_name: str, width: int = 448, height: int = 336) -> Any:
+def _default_msaa_samples() -> int:
+    raw = os.environ.get("W0_MSAA_SAMPLES", "").strip()
+    if raw:
+        try:
+            return max(0, min(16, int(raw)))
+        except ValueError:
+            pass
+    return 4 if os.environ.get("MUJOCO_GL", "").strip().lower() == "egl" else 0
+
+
+def configure_env_render_quality(
+    env: Any,
+    *,
+    width: int,
+    height: int,
+    msaa_samples: int = 4,
+) -> None:
+    """Enforce MuJoCo offscreen framebuffer dimensions and MSAA sample count without altering physics."""
+    base = getattr(env, "unwrapped", env)
+    model = getattr(base, "_model", None)
+    if model is None:
+        return
+    changed = False
+    try:
+        if int(model.vis.global_.offwidth) < int(width):
+            model.vis.global_.offwidth = int(width)
+            changed = True
+        if int(model.vis.global_.offheight) < int(height):
+            model.vis.global_.offheight = int(height)
+            changed = True
+        if int(msaa_samples) > 0 and int(model.vis.quality.offsamples) != int(msaa_samples):
+            model.vis.quality.offsamples = int(msaa_samples)
+            changed = True
+    except Exception:
+        return
+    if changed and getattr(base, "_renderer", None) is not None:
+        try:
+            base._renderer.close()
+        except Exception:
+            pass
+        base._renderer = None
+
+
+def _wrap_render_quality(env: Any, width: int, height: int, msaa_samples: Optional[int] = None) -> Any:
+    """Wrap an OGBench env so `model.vis.quality.offsamples` & offscreen bounds are applied right after `reset()`."""
+    import gymnasium as gym
+
+    samples = _default_msaa_samples() if msaa_samples is None else max(0, min(16, int(msaa_samples)))
+
+    class _RenderQualityWrapper(gym.Wrapper):
+        def reset(self, *args: Any, **kwargs: Any) -> Any:
+            obs, info = self.env.reset(*args, **kwargs)
+            configure_env_render_quality(self.env, width=int(width), height=int(height), msaa_samples=samples)
+            return obs, info
+
+    configure_env_render_quality(env, width=int(width), height=int(height), msaa_samples=samples)
+    return _RenderQualityWrapper(env)
+
+
+def make_official_env(
+    env_name: str,
+    width: int = 448,
+    height: int = 336,
+    msaa_samples: Optional[int] = None,
+) -> Any:
     """Instantiate strictly unmodified stock OGBench 1.2.2 environment (clean view, zero ghost cubes)."""
     import ogbench
 
-    return ogbench.make_env_and_datasets(
+    env = ogbench.make_env_and_datasets(
         env_name,
         env_only=True,
         visualize_info=False,
         width=int(width),
         height=int(height),
     )
+    return _wrap_render_quality(env, width=int(width), height=int(height), msaa_samples=msaa_samples)
 
 
 def make_dynamic_cube_env(
@@ -429,6 +494,7 @@ def make_dynamic_cube_env(
     max_episode_steps: int = 1800,
     width: int = 448,
     height: int = 336,
+    msaa_samples: Optional[int] = None,
 ) -> Any:
     """Subclass stock OGBench CubeEnv for arbitrary N in {2..12} and custom painted goals."""
     import gymnasium as gym
@@ -468,7 +534,8 @@ def make_dynamic_cube_env(
             if self._reward_task_id == 0:
                 self._reward_task_id = 1
 
-    return gym.wrappers.TimeLimit(_DynamicCubeEnv(), max_episode_steps=int(max_episode_steps))
+    env = gym.wrappers.TimeLimit(_DynamicCubeEnv(), max_episode_steps=int(max_episode_steps))
+    return _wrap_render_quality(env, width=int(width), height=int(height), msaa_samples=msaa_samples)
 
 
 def make_custom_puzzle_env(
@@ -477,6 +544,7 @@ def make_custom_puzzle_env(
     max_episode_steps: int = 1000,
     width: int = 448,
     height: int = 336,
+    msaa_samples: Optional[int] = None,
 ) -> Any:
     """Subclass stock OGBench PuzzleEnv(4x6) for arbitrary user-painted target patterns."""
     import gymnasium as gym
@@ -507,7 +575,8 @@ def make_custom_puzzle_env(
             if self._reward_task_id == 0:
                 self._reward_task_id = 1
 
-    return gym.wrappers.TimeLimit(_CustomPuzzle4x6(), max_episode_steps=int(max_episode_steps))
+    env = gym.wrappers.TimeLimit(_CustomPuzzle4x6(), max_episode_steps=int(max_episode_steps))
+    return _wrap_render_quality(env, width=int(width), height=int(height), msaa_samples=msaa_samples)
 
 
 def poke_cube_in_env(env: Any, n_cubes: int, rng: np.random.Generator, dist_m: float = 0.15) -> Tuple[int, np.ndarray, Dict[str, Any]]:

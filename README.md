@@ -15,6 +15,7 @@ All official runs use unmodified `ogbench==1.2.2` (`info["success"] > 0.5`) acro
 | **OGBench Best** *(ICLR 2025)* | `5M` *(1M on 8-Cube)* | `0%` | `0%` | `12 ± 1%` |
 | **SHARSA** *(NeurIPS 2025)* | `1M / 10M / 100M / 1B` | — | `0% → 16% → 36% → 21%` | — |
 | **DQC** *(ICLR 2026, 10 seeds)* | `100M` / `1B` | `92%` *(100M)* | `34%` *(1B)* | `83%` *(1B)* |
+| **DCRL** *(Jeon & Lee, 2026, `arXiv:2609.02237`)* | `100M` / `1B` | `37%` *(100M)* | `5%` *(1B)* | `87%` *(1B)* |
 | **W0 (8 seeds, N = 400)** | **`5M`** | **`92.25 ± 3.11%`** | **`87.00 ± 5.76%`** | **`92.50 ± 3.16%`** |
 
 - `cube-octuple` uses OGBench's 1,500-step limit (`55.75 ± 7.36%` at 1,000 steps); an independent 5M from-scratch 8-seed replication scores `86.50 ± 3.96%`.
@@ -38,7 +39,7 @@ Frozen 8-Cube weights match and slightly edge the dedicated 4-Cube model zero-sh
 
 ## Run `verify_remote.py` Locally
 
-Run any official `ogbench==1.2.2` task (`1..5`) and arbitrary integer seed on your own machine against the live policy endpoint:
+Want to verify on unmodified `ogbench==1.2.2` on your own machine? Reach out on [X (@Skalvv)](https://x.com/Skalvv) for a reviewer token, then run:
 
 ```bash
 pip install ogbench==1.2.2
@@ -60,9 +61,9 @@ W0_DEMO_MOCK=1 python app.py   # http://127.0.0.1:7860
 
 - `verify_remote.py` — standalone `ogbench==1.2.2` local verifier client
 - `app.py`, `sim_envs.py` — interactive web verifier UI and MuJoCo sandbox wrapper
-- `modal_ui_app.py`, `requirements.txt` — Modal CPU web deployment wrapper and dependencies
+- `modal_ui_app.py`, `requirements.txt` — Modal web deployment wrapper and dependencies
 - `results_data.json`, `results/` — per-seed and per-task (`T1–T5`) JSON logs across all 8 seeds
 
 ---
 
-Weights and training code aren't public yet — reach out on [X](https://x.com/Skalvv) for a reviewer token if you want to run `verify_remote.py` on your own seeds.
+Weights and training code aren't public yet.

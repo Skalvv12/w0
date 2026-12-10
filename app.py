@@ -107,30 +107,62 @@ def _get_render_width() -> int:
     raw = os.environ.get("W0_RENDER_WIDTH", "").strip()
     if raw:
         try:
-            return max(256, min(1280, int(raw)))
+            return max(256, min(1920, int(raw)))
         except ValueError:
             pass
-    return 800 if _is_egl_mode() else 448
+    return 1280 if _is_egl_mode() else 448
 
 
 def _get_render_height() -> int:
     raw = os.environ.get("W0_RENDER_HEIGHT", "").strip()
     if raw:
         try:
-            return max(144, min(720, int(raw)))
+            return max(144, min(1080, int(raw)))
         except ValueError:
             pass
-    return 450 if _is_egl_mode() else 336
+    return 720 if _is_egl_mode() else 336
+
+
+def _get_msaa_samples() -> int:
+    raw = os.environ.get("W0_MSAA_SAMPLES", "").strip()
+    if raw:
+        try:
+            return max(0, min(16, int(raw)))
+        except ValueError:
+            pass
+    return 4 if _is_egl_mode() else 0
+
+
+def _supports_webp() -> bool:
+    try:
+        from PIL import features
+
+        return bool(features.check("webp"))
+    except Exception:
+        return False
+
+
+def _get_frame_format() -> str:
+    raw = os.environ.get("W0_FRAME_FORMAT", "").strip().lower()
+    if raw in ("webp", "jpeg", "jpg"):
+        if raw == "webp" and _supports_webp():
+            return "webp"
+        if raw in ("jpeg", "jpg"):
+            return "jpeg"
+    if _is_egl_mode() and _supports_webp():
+        return "webp"
+    return "jpeg"
 
 
 def _get_jpeg_quality() -> int:
-    raw = os.environ.get("W0_JPEG_QUALITY", "").strip()
-    if raw:
-        try:
-            return max(50, min(95, int(raw)))
-        except ValueError:
-            pass
-    return 86 if _is_egl_mode() else 78
+    for env_key in ("W0_FRAME_QUALITY", "W0_WEBP_QUALITY", "W0_JPEG_QUALITY"):
+        raw = os.environ.get(env_key, "").strip()
+        if raw:
+            try:
+                return max(50, min(95, int(raw)))
+            except ValueError:
+                pass
+    return 82 if _is_egl_mode() else 78
 
 
 def _get_render_stride() -> int:
@@ -154,7 +186,7 @@ def _get_target_fps() -> float:
 
 
 def _get_goal_thumb_size() -> Tuple[int, int]:
-    return (240, 135) if _is_egl_mode() else (200, 130)
+    return (320, 180) if _is_egl_mode() else (200, 130)
 
 
 def _load_results_data() -> Dict[str, Any]:
@@ -463,6 +495,21 @@ def encode_frame_jpeg_b64(rgb: np.ndarray, quality: int = 78) -> str:
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
+def encode_frame_b64(rgb: np.ndarray, *, fmt: Optional[str] = None, quality: int = 82) -> Tuple[str, str]:
+    """Encode an RGB uint8 frame as fast WebP (quality=82, method=0) or JPEG; returns `(b64, mime_type)`."""
+    use_fmt = (fmt or _get_frame_format()).strip().lower()
+    buf = io.BytesIO()
+    img = Image.fromarray(np.asarray(rgb, dtype=np.uint8))
+    if use_fmt == "webp":
+        try:
+            img.save(buf, format="WEBP", quality=int(quality), method=0)
+            return base64.b64encode(buf.getvalue()).decode("ascii"), "image/webp"
+        except Exception:
+            buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=int(quality))
+    return base64.b64encode(buf.getvalue()).decode("ascii"), "image/jpeg"
+
+
 class SafePolicyError(RuntimeError):
     """Sanitized public-safe error message (never contains URLs, tokens, or tracebacks)."""
 
@@ -608,7 +655,8 @@ class RolloutRun:
     sigma_cm: float = 0.0
     steps_executed: int = 0
     goal_frame_b64: str = ""
-    events: "queue.Queue[Optional[Dict[str, Any]]]" = field(default_factory=lambda: queue.Queue(maxsize=64))
+    goal_frame_mime: str = "image/jpeg"
+    events: "queue.Queue[Optional[Dict[str, Any]]]" = field(default_factory=lambda: queue.Queue(maxsize=128))
     done: bool = False
 
     def push(self, payload: Dict[str, Any]) -> None:
@@ -818,20 +866,21 @@ class RunManager:
             return env, seed, 1
 
         rw, rh = _get_render_width(), _get_render_height()
+        msaa = _get_msaa_samples()
         if run.mode == "official":
             env_name = str(params.get("env_name", "cube-octuple-play-v0"))
             task_id = int(params.get("task_id", 1))
-            env = make_official_env(env_name, width=rw, height=rh)
+            env = make_official_env(env_name, width=rw, height=rh, msaa_samples=msaa)
             return env, seed, task_id
         if run.mode == "cube_sandbox":
             pr = get_cube_preset(str(params.get("preset", "smiley")), n_cubes=run.n_entities, seed=seed)
             init_xyzs = np.asarray(params.get("init_xyzs") or pr["init_xyzs"], dtype=np.float64)
             goal_xyzs = np.asarray(params.get("goal_xyzs") or pr["goal_xyzs"], dtype=np.float64)
-            env = make_dynamic_cube_env(run.n_entities, init_xyzs, goal_xyzs, max_episode_steps=run.max_steps, width=rw, height=rh)
+            env = make_dynamic_cube_env(run.n_entities, init_xyzs, goal_xyzs, max_episode_steps=run.max_steps, width=rw, height=rh, msaa_samples=msaa)
             return env, seed, 1
         init_bits = params.get("init_bits") or [0] * 24
         goal_bits = params.get("goal_bits") or get_puzzle_preset("smiley", seed=seed)["goal_bits"]
-        env = make_custom_puzzle_env(init_bits, goal_bits, max_episode_steps=run.max_steps, width=rw, height=rh)
+        env = make_custom_puzzle_env(init_bits, goal_bits, max_episode_steps=run.max_steps, width=rw, height=rh, msaa_samples=msaa)
         return env, seed, 1
 
     def _worker(self, run: RolloutRun, params: Dict[str, Any]) -> None:
@@ -851,7 +900,8 @@ class RunManager:
             obs = np.asarray(obs, dtype=np.float32)
             goal = np.asarray(info["goal"], dtype=np.float32)
             rng = np.random.default_rng(seed + 1337)
-            jpeg_q = _get_jpeg_quality()
+            frame_fmt = _get_frame_format()
+            frame_q = _get_jpeg_quality()
             render_stride = _get_render_stride()
             thumb_sz = _get_goal_thumb_size()
 
@@ -859,7 +909,7 @@ class RunManager:
             try:
                 goal_thumb = render_clean_goal_thumbnail(env, run.kind, run.n_entities, thumb_size=thumb_sz)
                 if goal_thumb is not None:
-                    run.goal_frame_b64 = encode_frame_jpeg_b64(goal_thumb, quality=jpeg_q)
+                    run.goal_frame_b64, run.goal_frame_mime = encode_frame_b64(goal_thumb, fmt=frame_fmt, quality=frame_q)
             except Exception:
                 run.goal_frame_b64 = ""
 
@@ -872,25 +922,18 @@ class RunManager:
             step = 0
             solved = float(info.get("success", 0.0)) > 0.5
             last_lat = 0.0
-            frame_period = 1.0 / _get_target_fps()
-            last_frame_ts = 0.0
 
             def emit(poke_msg: str = "", force: bool = False, done: bool = False, error: str = "", include_goal: bool = False) -> None:
-                nonlocal last_frame_ts
-                now = time.perf_counter()
-                if not force and last_frame_ts > 0.0:
-                    wait_s = frame_period - (now - last_frame_ts)
-                    if wait_s > 0.0:
-                        if run.stop_event.wait(min(wait_s, frame_period)):
-                            return
-                        now = time.perf_counter()
-                last_frame_ts = now
+                if not force and run.stop_event.is_set():
+                    return
                 rgb = env.render()
+                frame_b64, frame_mime = encode_frame_b64(rgb, fmt=frame_fmt, quality=frame_q)
                 with run.lock:
                     cur_sig = run.sigma_cm
                 matched = count_matched_entities(run.kind, obs, goal, run.n_entities)
                 ev_payload: Dict[str, Any] = {
-                    "frame": encode_frame_jpeg_b64(rgb, quality=jpeg_q),
+                    "frame": frame_b64,
+                    "mime": frame_mime,
                     "step": step,
                     "max_steps": run.max_steps,
                     "solved": solved,
@@ -904,6 +947,7 @@ class RunManager:
                 }
                 if include_goal and run.goal_frame_b64:
                     ev_payload["goal_frame"] = run.goal_frame_b64
+                    ev_payload["goal_mime"] = run.goal_frame_mime
                 run.push(ev_payload)
 
             emit(force=True, include_goal=True)
@@ -1246,24 +1290,27 @@ def handle_v1_proxy(
 
 _IDLE_PREVIEW_LOCK = threading.Lock()
 _IDLE_PREVIEW_CACHE: Optional[Tuple[str, str]] = None
+_IDLE_PREVIEW_MIME: str = "image/jpeg"
 
 
-def _render_idle_preview_pair_uncached() -> Tuple[str, str]:
+def _render_idle_preview_pair_uncached() -> Tuple[str, str, str]:
     """Render real 3D MuJoCo UR5 8-Cube Task 1 idle preview + matching arm-free Target PiP."""
     rw, rh = _get_render_width(), _get_render_height()
+    msaa = _get_msaa_samples()
+    fmt = _get_frame_format()
     q = _get_jpeg_quality()
     thumb_sz = _get_goal_thumb_size()
     if not DEMO_MOCK:
         env = None
         try:
-            env = make_official_env("cube-octuple-play-v0", width=rw, height=rh)
+            env = make_official_env("cube-octuple-play-v0", width=rw, height=rh, msaa_samples=msaa)
             env.reset(seed=42, options={"task_id": 1})
             rgb = env.render()
             pip = render_clean_goal_thumbnail(env, "cube", 8, thumb_size=thumb_sz)
             if rgb is not None:
-                prev_b64 = encode_frame_jpeg_b64(rgb, quality=q)
-                pip_b64 = encode_frame_jpeg_b64(pip, quality=q) if pip is not None else ""
-                return prev_b64, pip_b64
+                prev_b64, mime = encode_frame_b64(rgb, fmt=fmt, quality=q)
+                pip_b64 = encode_frame_b64(pip, fmt=fmt, quality=q)[0] if pip is not None else ""
+                return prev_b64, pip_b64, mime
         except Exception:
             pass
         finally:
@@ -1274,24 +1321,32 @@ def _render_idle_preview_pair_uncached() -> Tuple[str, str]:
                     pass
     pr = get_cube_preset("smiley", n_cubes=8, seed=42)
     mock_env = MockSimEnv("cube", 8, init_xyzs=pr["init_xyzs"], goal_xyzs=pr["goal_xyzs"], width=rw, height=rh)
-    prev_b64 = encode_frame_jpeg_b64(mock_env.render(), quality=84)
+    prev_b64, mime = encode_frame_b64(mock_env.render(), fmt=fmt, quality=q)
     pip = render_clean_goal_thumbnail(mock_env, "cube", 8, thumb_size=thumb_sz)
-    pip_b64 = encode_frame_jpeg_b64(pip, quality=84) if pip is not None else ""
-    return prev_b64, pip_b64
+    pip_b64 = encode_frame_b64(pip, fmt=fmt, quality=q)[0] if pip is not None else ""
+    return prev_b64, pip_b64, mime
 
 
 def warm_initial_preview(force: bool = False) -> Tuple[str, str]:
     """Warm & cache the real 3D idle preview + Target PiP once at container startup so GET / is instant."""
-    global _IDLE_PREVIEW_CACHE
+    global _IDLE_PREVIEW_CACHE, _IDLE_PREVIEW_MIME
     with _IDLE_PREVIEW_LOCK:
         if _IDLE_PREVIEW_CACHE is None or force:
-            _IDLE_PREVIEW_CACHE = _render_idle_preview_pair_uncached()
+            prev_b64, pip_b64, mime = _render_idle_preview_pair_uncached()
+            _IDLE_PREVIEW_CACHE = (prev_b64, pip_b64)
+            _IDLE_PREVIEW_MIME = mime
         return _IDLE_PREVIEW_CACHE
 
 
 def get_initial_preview_pair() -> Tuple[str, str]:
     """Return cached `(idle_preview_b64, idle_goal_pip_b64)` for initial GET / render."""
     return warm_initial_preview(force=False)
+
+
+def get_initial_preview_mime() -> str:
+    """Return MIME type (`image/webp` or `image/jpeg`) of the cached idle preview."""
+    warm_initial_preview(force=False)
+    return _IDLE_PREVIEW_MIME
 
 
 def get_initial_preview_b64() -> str:
@@ -1301,8 +1356,9 @@ def get_initial_preview_b64() -> str:
 
 def render_index_html() -> str:
     init_preview, init_goal_pip = get_initial_preview_pair()
+    init_mime = get_initial_preview_mime()
     init_pip_cls = " show" if init_goal_pip else ""
-    init_pip_src = f' src="data:image/jpeg;base64,{init_goal_pip}"' if init_goal_pip else ""
+    init_pip_src = f' src="data:{init_mime};base64,{init_goal_pip}"' if init_goal_pip else ""
     status_label = "Preview" if DEMO_MOCK else ("Live" if POLICY_API_URL else "Setup Needed")
     status_cls = "pill-mock" if DEMO_MOCK else ("pill-ok" if POLICY_API_URL else "pill-warn")
     banner_html = ""
@@ -2072,7 +2128,7 @@ def render_index_html() -> str:
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    max-height: 450px;
+    max-height: 540px;
     background: #070B14;
     border-radius: 9px;
     overflow: hidden;
@@ -2082,12 +2138,16 @@ def render_index_html() -> str:
     border: 1px solid #1E293B;
     box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.24);
   }}
-  .viewport img {{
+  .viewport img,
+  .viewport .sim-canvas {{
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
   }}
+  .viewport .sim-canvas {{ display: none; }}
+  .viewport.streaming #sim-frame {{ display: none; }}
+  .viewport.streaming .sim-canvas {{ display: block; }}
   .target-pip {{
     position: absolute;
     top: 10px;
@@ -2447,8 +2507,9 @@ def render_index_html() -> str:
         <span class="success-badge" id="success-badge">Ready</span>
       </div>
 
-      <div class="viewport">
-        <img id="sim-frame" src="data:image/jpeg;base64,{init_preview}" alt="Simulated Robot Frame" />
+      <div class="viewport" id="sim-viewport">
+        <img id="sim-frame" src="data:{init_mime};base64,{init_preview}" alt="Simulated Robot Frame" />
+        <canvas id="sim-canvas" class="sim-canvas" width="1280" height="720" aria-label="Live Simulated Robot Stream"></canvas>
         <div class="target-pip{init_pip_cls}" id="target-pip">
           <span class="target-pip-lbl">Target</span>
           <img id="target-pip-img"{init_pip_src} alt="Target goal state" />
@@ -2970,12 +3031,13 @@ def render_index_html() -> str:
     if (ov) ov.classList.remove("show");
   }}
 
-  function setTargetPip(goalB64) {{
+  function setTargetPip(goalB64, goalMime) {{
     const box = document.getElementById("target-pip");
     const img = document.getElementById("target-pip-img");
     if (!box || !img) return;
     if (goalB64) {{
-      img.src = "data:image/jpeg;base64," + goalB64;
+      const mime = goalMime || "image/jpeg";
+      img.src = `data:${{mime}};base64,${{goalB64}}`;
       box.classList.add("show");
     }} else {{
       box.classList.remove("show");
@@ -2983,8 +3045,161 @@ def render_index_html() -> str:
     }}
   }}
 
+  // Smooth 30 FPS client-side createImageBitmap + <canvas> requestAnimationFrame jitter buffer
+  const TARGET_RENDER_FPS = 30;
+  const BASE_FRAME_MS = 1000 / TARGET_RENDER_FPS;
+  const PREROLL_FRAMES = 3;
+  const simCanvas = document.getElementById("sim-canvas");
+  const simCtx = simCanvas ? simCanvas.getContext("2d", {{alpha: false}}) : null;
+  const simViewport = document.getElementById("sim-viewport");
+  const frameBuf = {{
+    queue: [],
+    rafId: null,
+    lastDrawMs: 0,
+    firstDrawn: false,
+    primed: false,
+    streamDone: false,
+  }};
+
+  function b64ToBlob(b64, mime) {{
+    const bin = atob(b64);
+    const n = bin.length;
+    const bytes = new Uint8Array(n);
+    for (let i = 0; i < n; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], {{type: mime || "image/webp"}});
+  }}
+
+  function closeSlotBitmap(slot) {{
+    if (slot && slot.bitmap && typeof slot.bitmap.close === "function") {{
+      try {{ slot.bitmap.close(); }} catch (_) {{}}
+    }}
+    if (slot) slot.bitmap = null;
+  }}
+
+  function resetFrameBuffer(restoreIdle) {{
+    if (frameBuf.rafId !== null) {{
+      cancelAnimationFrame(frameBuf.rafId);
+      frameBuf.rafId = null;
+    }}
+    for (let i = 0; i < frameBuf.queue.length; i++) closeSlotBitmap(frameBuf.queue[i]);
+    frameBuf.queue = [];
+    frameBuf.lastDrawMs = 0;
+    frameBuf.firstDrawn = false;
+    frameBuf.primed = false;
+    frameBuf.streamDone = false;
+    if (restoreIdle && simViewport) simViewport.classList.remove("streaming");
+  }}
+
+  function applyFrameTelemetry(d) {{
+    document.getElementById("m-step").textContent = `${{d.step}} / ${{d.max_steps}}`;
+    document.getElementById("m-matched").textContent = `${{d.matched}} / ${{d.total}}`;
+    document.getElementById("m-lat").textContent = d.latency_ms > 0 ? `${{d.latency_ms.toFixed(1)}} ms` : "— ms";
+    document.getElementById("m-sigma").textContent = `${{Number(d.sigma_cm || 0).toFixed(2)}} cm`;
+    if (d.poke_event) showToast(d.poke_event);
+    if (d.solved) {{
+      setBadge("Solved", "badge-solved");
+    }} else if (d.done) {{
+      setBadge("Time Limit", "badge-timeout");
+    }}
+  }}
+
+  function paintSlot(slot) {{
+    hideWakeOverlay();
+    if (slot.bitmap && simCanvas && simCtx) {{
+      if (simCanvas.width !== slot.bitmap.width || simCanvas.height !== slot.bitmap.height) {{
+        simCanvas.width = slot.bitmap.width;
+        simCanvas.height = slot.bitmap.height;
+      }}
+      simCtx.drawImage(slot.bitmap, 0, 0);
+      if (simViewport) simViewport.classList.add("streaming");
+      closeSlotBitmap(slot);
+    }} else if (slot.fallbackSrc) {{
+      if (simViewport) simViewport.classList.remove("streaming");
+      document.getElementById("sim-frame").src = slot.fallbackSrc;
+    }}
+    applyFrameTelemetry(slot.meta);
+  }}
+
+  function countReadyFront() {{
+    let c = 0;
+    for (let i = 0; i < frameBuf.queue.length; i++) {{
+      if (frameBuf.queue[i].ready) c += 1;
+      else break;
+    }}
+    return c;
+  }}
+
+  function tickFrameBuffer(now) {{
+    frameBuf.rafId = null;
+    while (frameBuf.queue.length && frameBuf.queue[0].failed) {{
+      frameBuf.queue.shift();
+    }}
+    const readyCount = countReadyFront();
+    if (readyCount > 0) {{
+      if (!frameBuf.firstDrawn) {{
+        paintSlot(frameBuf.queue.shift());
+        frameBuf.firstDrawn = true;
+        frameBuf.lastDrawMs = now;
+      }} else {{
+        if (!frameBuf.primed && (readyCount >= PREROLL_FRAMES || frameBuf.streamDone)) {{
+          frameBuf.primed = true;
+          frameBuf.lastDrawMs = now - BASE_FRAME_MS;
+        }}
+        if (frameBuf.primed) {{
+          const intervalMs = readyCount > 20 ? 18 : (readyCount > 10 ? 24 : BASE_FRAME_MS);
+          if ((now - frameBuf.lastDrawMs) >= intervalMs) {{
+            paintSlot(frameBuf.queue.shift());
+            frameBuf.lastDrawMs = now;
+          }}
+        }}
+      }}
+    }}
+    if (frameBuf.queue.length > 0 || !frameBuf.streamDone) {{
+      frameBuf.rafId = requestAnimationFrame(tickFrameBuffer);
+    }}
+  }}
+
+  function ensureRafRunning() {{
+    if (frameBuf.rafId === null) {{
+      frameBuf.rafId = requestAnimationFrame(tickFrameBuffer);
+    }}
+  }}
+
+  function enqueueFrame(seq, d) {{
+    const mime = d.mime || "image/jpeg";
+    const slot = {{seq, meta: d, bitmap: null, fallbackSrc: "", ready: false, failed: false}};
+    frameBuf.queue.push(slot);
+    ensureRafRunning();
+    if (typeof createImageBitmap === "function" && simCanvas && simCtx) {{
+      try {{
+        const blob = b64ToBlob(d.frame, mime);
+        createImageBitmap(blob).then(bmp => {{
+          if (seq !== state.runSeq) {{
+            if (bmp && typeof bmp.close === "function") bmp.close();
+            slot.failed = true;
+            return;
+          }}
+          slot.bitmap = bmp;
+          slot.ready = true;
+          ensureRafRunning();
+        }}).catch(() => {{
+          slot.fallbackSrc = `data:${{mime}};base64,${{d.frame}}`;
+          slot.ready = true;
+          ensureRafRunning();
+        }});
+      }} catch (_) {{
+        slot.fallbackSrc = `data:${{mime}};base64,${{d.frame}}`;
+        slot.ready = true;
+      }}
+    }} else {{
+      slot.fallbackSrc = `data:${{mime}};base64,${{d.frame}}`;
+      slot.ready = true;
+    }}
+  }}
+
   async function stopActiveRun() {{
     state.runSeq += 1;
+    resetFrameBuffer(false);
     if (state.startAbort) {{
       try {{ state.startAbort.abort(); }} catch (_) {{}}
       state.startAbort = null;
@@ -3000,6 +3215,7 @@ def render_index_html() -> str:
   }}
 
   window.addEventListener("pagehide", () => {{
+    resetFrameBuffer(false);
     hideWakeOverlay();
     if (state.sse) {{ try {{ state.sse.close(); }} catch (_) {{}} state.sse = null; }}
     if (state.activeRunId) {{
@@ -3016,6 +3232,7 @@ def render_index_html() -> str:
   async function launchRun(payload) {{
     // Close any prior EventSource & abort any in-flight start BEFORE launching the new request.
     const seq = ++state.runSeq;
+    resetFrameBuffer(false);
     if (state.startAbort) {{
       try {{ state.startAbort.abort(); }} catch (_) {{}}
       state.startAbort = null;
@@ -3079,8 +3296,9 @@ def render_index_html() -> str:
     sse.onmessage = ev => {{
       if (seq !== state.runSeq) {{ sse.close(); return; }}
       const d = JSON.parse(ev.data);
-      if (d.goal_frame) setTargetPip(d.goal_frame);
+      if (d.goal_frame) setTargetPip(d.goal_frame, d.goal_mime || d.mime);
       if (d.error) {{
+        resetFrameBuffer(false);
         hideWakeOverlay();
         setBadge("Error", "badge-timeout");
         showToast(d.error);
@@ -3090,20 +3308,13 @@ def render_index_html() -> str:
         return;
       }}
       if (d.frame) {{
-        hideWakeOverlay();
-        document.getElementById("sim-frame").src = "data:image/jpeg;base64," + d.frame;
-      }}
-      document.getElementById("m-step").textContent = `${{d.step}} / ${{d.max_steps}}`;
-      document.getElementById("m-matched").textContent = `${{d.matched}} / ${{d.total}}`;
-      document.getElementById("m-lat").textContent = d.latency_ms > 0 ? `${{d.latency_ms.toFixed(1)}} ms` : "— ms";
-      document.getElementById("m-sigma").textContent = `${{Number(d.sigma_cm || 0).toFixed(2)}} cm`;
-      if (d.poke_event) showToast(d.poke_event);
-      if (d.solved) {{
-        setBadge("Solved", "badge-solved");
-      }} else if (d.done) {{
-        setBadge("Time Limit", "badge-timeout");
+        enqueueFrame(seq, d);
+      }} else {{
+        applyFrameTelemetry(d);
       }}
       if (d.done) {{
+        frameBuf.streamDone = true;
+        ensureRafRunning();
         hideWakeOverlay();
         sse.close();
         if (state.sse === sse) state.sse = null;
@@ -3111,7 +3322,11 @@ def render_index_html() -> str:
       }}
     }};
     sse.onerror = () => {{
-      hideWakeOverlay();
+      if (seq === state.runSeq) {{
+        frameBuf.streamDone = true;
+        ensureRafRunning();
+        hideWakeOverlay();
+      }}
       sse.close();
       if (state.sse === sse) state.sse = null;
     }};
@@ -3608,7 +3823,8 @@ try:
             request.headers.get("x-forwarded-for"),
             request.client.host if request.client else None,
         )
-        payload, code = handle_start_run(
+        payload, code = await asyncio.to_thread(
+            handle_start_run,
             body,
             client_ip=client_ip,
             raw_access_token=request.headers.get("x-access-token"),
