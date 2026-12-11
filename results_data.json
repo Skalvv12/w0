@@ -18,7 +18,7 @@
     "episodes_per_seed": 50,
     "tasks_per_benchmark": 5,
     "official_benchmarks_episodes": 1200,
-    "note": "Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "note": "3 fixed dev seeds + 5 untouched blind OS-entropy seeds (50 eps/seed, 400 episodes per benchmark; 1,200 official episodes total). W0 ± reflects evaluation-seed rollout spread on one locked checkpoint, whereas DQC/DCRL report spread across multiple trained models. Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
     "total_eval_episodes": 3600
   },
   "models": [
@@ -28,11 +28,11 @@
       "short_name": "4-Cube (5M)",
       "env_name": "cube-quadruple-play-v0",
       "is_official_ogbench": true,
-      "data_label": "5M pure offline play",
+      "data_label": "5M undirected scripted play (cube-quadruple-play-v0)",
       "horizon_steps": 1000,
       "n_entities": 4,
       "entity_label": "cubes",
-      "baseline_note": "Matches 92% DQC @ 100M with 20x less data",
+      "baseline_note": "Matches 92% DQC @ 100M with 20x less data (from-scratch 4-Cube control: 90.00%)",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -306,11 +306,11 @@
       "short_name": "4-Cube (1M)",
       "env_name": "cube-quadruple-play-v0",
       "is_official_ogbench": true,
-      "data_label": "1M pure offline play",
+      "data_label": "1M undirected scripted play (cube-quadruple-play-v0)",
       "horizon_steps": 1000,
       "n_entities": 4,
       "entity_label": "cubes",
-      "baseline_note": "100x less data than 100M DQC (T4 = 50.0%)",
+      "baseline_note": "100x less data than 100M DQC (from-scratch final checkpoint; T4 = 50.0%)",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -584,11 +584,11 @@
       "short_name": "8-Cube (5M)",
       "env_name": "cube-octuple-play-v0",
       "is_official_ogbench": true,
-      "data_label": "5M pure offline play",
+      "data_label": "cube-octuple-play-v0 (first 5,000 episodes / 5M steps of cube-octuple-play-100m-v0)",
       "horizon_steps": 1500,
       "n_entities": 8,
       "entity_label": "cubes",
-      "baseline_note": "vs 34% DQC @ 1B (200x less data); 55.75% @ 1,000 steps",
+      "baseline_note": "vs 34% DQC @ 1B and SHARSA @ 1B (Park et al., 2025: up to 36%; Li et al., 2026: 34%; Jeon & Lee, 2026: 15%), 200x less data; 55.75% @ 1,000 steps",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -876,11 +876,11 @@
       "short_name": "4x6 Lights-Out (5M)",
       "env_name": "puzzle-4x6-play-v0",
       "is_official_ogbench": true,
-      "data_label": "5M pure offline play",
+      "data_label": "5M undirected scripted play (puzzle-4x6-play-v0)",
       "horizon_steps": 1000,
       "n_entities": 24,
       "entity_label": "buttons",
-      "baseline_note": "vs 83% DQC @ 1B (200x less data); 75.0% on 24-press T5 vs 0%",
+      "baseline_note": "vs 91% n-step TD / 87% DCRL / 83% DQC @ 1B (200x less data); 75.0% on 24-press T5 vs 0%",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -1154,7 +1154,7 @@
       "short_name": "16-Cube (10M FT)",
       "env_name": "cube-hexadecuple-play-v0",
       "is_official_ogbench": false,
-      "data_label": "10M custom undirected play (fine-tuned from 8-Cube checkpoint; outside official OGBench)",
+      "data_label": "10M custom undirected scripted play (fine-tuned from 8-Cube checkpoint; outside official OGBench)",
       "horizon_steps": 3000,
       "n_entities": 16,
       "entity_label": "cubes",
@@ -2092,7 +2092,7 @@
           "kind": "probe",
           "sr_pct": 90.0,
           "n_episodes": 10,
-          "label": "Early sub-probe (N=10)"
+          "label": "Small progress probe (N=10)"
         },
         {
           "progress_pct": 25.0,
@@ -2455,7 +2455,7 @@
           "kind": "probe",
           "sr_pct": 90.0,
           "n_episodes": 10,
-          "label": "Early sub-probe (N=10)"
+          "label": "Small progress probe (N=10)"
         },
         {
           "progress_pct": 21.2,
@@ -2708,7 +2708,7 @@
           "kind": "probe",
           "sr_pct": 100.0,
           "n_episodes": 10,
-          "label": "Early switch probe (N=10)"
+          "label": "Small progress probe (N=10)"
         },
         {
           "progress_pct": 25.0,
@@ -2746,21 +2746,21 @@
           "kind": "probe",
           "sr_pct": 60.0,
           "n_episodes": 10,
-          "label": "Early sub-probe (N=10)"
+          "label": "Small progress probe (N=10)"
         },
         {
           "progress_pct": 30.0,
           "kind": "probe",
           "sr_pct": 65.0,
           "n_episodes": 20,
-          "label": "Early subset probe (N=20)"
+          "label": "Small progress probe (N=20)"
         },
         {
           "progress_pct": 100.0,
           "kind": "probe",
           "sr_pct": 85.0,
           "n_episodes": 20,
-          "label": "Sub-probe (N=20)"
+          "label": "Small progress probe (N=20)"
         },
         {
           "progress_pct": 100.0,

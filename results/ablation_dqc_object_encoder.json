@@ -4,7 +4,7 @@
   "ablation_title": "Controlled Architecture Ablation: DQC + W0 Object Encoder vs W0 (5M Offline Play, ~20M Params)",
   "baseline_reference": "DQC (Li, Park & Levine, ICLR 2026, arXiv:2512.10926)",
   "protocol": {
-    "offline_data": "Exact same 5M official ogbench==1.2.2 play transitions as W0 (cube-quadruple-play-v0, first 5,000 episodes of cube-octuple-play-100m-v0, puzzle-4x6-play-v0).",
+    "offline_data": "Exact same 5M official ogbench==1.2.2 undirected scripted play transitions as W0 (cube-quadruple-play-v0, first 5,000 episodes of cube-octuple-play-100m-v0, puzzle-4x6-play-v0).",
     "parameter_budget": "~20.1M trainable parameters (matched to W0).",
     "native_eval_seeds": [
       42,
@@ -70,7 +70,7 @@
     },
     {
       "benchmark": "Puzzle-4x6 (1,000 cap)",
-      "eval_scope": "Fixed-3 (150 eps; DQC at 34.4k steps)",
+      "eval_scope": "Fixed-3 (150 eps; DQC at 34,392 steps)",
       "dqc_object_encoder_sr_pct": 61.33,
       "w0_same_seed_sr_pct": 93.33,
       "w0_all8_sr_pct": 92.5
@@ -107,7 +107,7 @@
     }
   ],
   "runs": {
-    "cube_quad_5m_sanity_5k": {
+    "cube_quad_5m_sanity_5000": {
       "task": "cube_quad",
       "steps_done": 5000,
       "total_samples_seen": 5120000,
@@ -156,7 +156,7 @@
         ]
       }
     },
-    "cube_octuple_5m_27k": {
+    "cube_octuple_5m_27013": {
       "task": "cube_octuple",
       "steps_done": 27013,
       "total_samples_seen": 27661312,
@@ -281,7 +281,7 @@
         ]
       }
     },
-    "cube_octuple_5m_60k": {
+    "cube_octuple_5m_60000": {
       "task": "cube_octuple",
       "steps_done": 60000,
       "total_samples_seen": 61440000,
@@ -582,7 +582,7 @@
         }
       }
     },
-    "puzzle_4x6_5m_24k": {
+    "puzzle_4x6_5m_24452": {
       "task": "puzzle_4x6",
       "steps_done": 24452,
       "total_samples_seen": 25038848,
@@ -663,7 +663,7 @@
         ]
       }
     },
-    "puzzle_4x6_5m_34k": {
+    "puzzle_4x6_5m_34392": {
       "task": "puzzle_4x6",
       "steps_done": 34392,
       "total_samples_seen": 35217408,

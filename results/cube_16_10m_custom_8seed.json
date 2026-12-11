@@ -17,7 +17,7 @@
     "episodes_per_seed": 50,
     "tasks_per_benchmark": 5,
     "official_benchmarks_episodes": 1200,
-    "note": "Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "note": "3 fixed dev seeds + 5 untouched blind OS-entropy seeds (50 eps/seed, 400 episodes per benchmark; 1,200 official episodes total). W0 \u00b1 reflects evaluation-seed rollout spread on one locked checkpoint, whereas DQC/DCRL report spread across multiple trained models. Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
     "total_eval_episodes": 3600
   },
   "benchmark": {
@@ -26,7 +26,7 @@
     "short_name": "16-Cube (10M FT)",
     "env_name": "cube-hexadecuple-play-v0",
     "is_official_ogbench": false,
-    "data_label": "10M custom undirected play (fine-tuned from 8-Cube checkpoint; outside official OGBench)",
+    "data_label": "10M custom undirected scripted play (fine-tuned from 8-Cube checkpoint; outside official OGBench)",
     "horizon_steps": 3000,
     "n_entities": 16,
     "entity_label": "cubes",
