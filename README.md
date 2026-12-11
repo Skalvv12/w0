@@ -23,7 +23,9 @@ All official runs use unmodified `ogbench==1.2.2` (`info["success"] > 0.5`) acro
 - `cube-octuple` uses OGBench's 1,500-step limit (`55.75 ± 7.36%` at 1,000 steps); independent from-scratch 8-Cube retraining scores `86.50 ± 3.96%`.
 - 4-Cube `92.25%` uses two-stage refinement from an intermediate checkpoint (from-scratch retraining: `90.00 ± 3.10%` at 5M across 6 eval seeds, `89.75 ± 1.28%` at 1M across 8 eval seeds).
 - Zero simulator rollouts and zero Lights-Out board rules are used at inference; on `puzzle-4x6`, candidate future button states are predicted purely by W0's learned neural world model and scored at the terminal predicted state by the learned value model. Offline value probe: `284/284` (`100%`) exact `GF(2)` optimal moves across depths `k = 1..24` (`Spearman = 0.994` vs `0.508` Hamming); closed-loop robot execution: `92.50%`.
-- Controlled ablation (`results/ablation_dqc_object_encoder.json`): even when DQC gets W0's exact object encoder (and also hits `284/284` in the offline `4×6` value probe), its closed-loop robot solve rate drops to `61.3%` (`puzzle-4x6`), `24.0%` (`8-Cube`, peak `31.3%` @ `27k`), `20.0% / 2.0% / 0.0%` (zero-shot `N = 4 / 12 / 16`), and `30.0%` (`+15 cm` hand-poke full recovery vs W0's `80.0%`).
+- Controlled ablation (`results/ablation_dqc_object_encoder.json`): even when DQC gets W0's exact object encoder (and also hits `284/284` in the offline `4×6` value probe), its closed-loop robot solve rate drops to `61.3%` (`puzzle-4x6`), `24.0%` (`8-Cube`, peak `31.3%` at `27,000` steps), `20.0% / 2.0% / 0.0%` (zero-shot `N = 4 / 12 / 16`), and `30.0%` (`+15 cm` hand-poke full recovery vs W0's `80.0%`).
+
+![Controlled Ablation: DQC + W0 Object Encoder vs W0](./fig5_controlled_ablation.png)
 
 ## Zero-Shot Object-Count Scaling (`N = 2, 4, 8, 12, 16`)
 
@@ -68,6 +70,7 @@ W0_DEMO_MOCK=1 python app.py   # http://127.0.0.1:7860
 - `app.py`, `sim_envs.py` — interactive web verifier UI and MuJoCo sandbox wrapper
 - `modal_ui_app.py`, `requirements.txt` — Modal web deployment wrapper and dependencies
 - `results_data.json`, `results/` — per-seed and per-task (`T1–T5`) JSON logs across all 8 seeds, plus `results/ablation_dqc_object_encoder.json` (controlled `DQC + W0 Object Encoder` ablation)
+- `fig5_controlled_ablation.png` — controlled ablation comparison chart (`DQC + W0 Object Encoder` vs `W0`)
 
 ---
 
