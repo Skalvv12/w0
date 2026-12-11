@@ -30,7 +30,7 @@
     "horizon_steps": 1500,
     "n_entities": 8,
     "entity_label": "cubes",
-    "baseline_note": "vs 34% DQC @ 1B and SHARSA @ 1B (Park et al., 2025: up to 36%; Li et al., 2026: 34%; Jeon & Lee, 2026: 15%), 200x less data; 55.75% @ 1,000 steps",
+    "baseline_note": "vs 34% DQC @ 1B and SHARSA (Park et al., 2025: up to 36% at 100M, 21% at 1B; Li et al., 2026: 34% at 1B; Jeon & Lee, 2026: 15% at 1B), 200x less data; 55.75% @ 1,000 steps",
     "summary": {
       "all": {
         "n_seeds": 8,
