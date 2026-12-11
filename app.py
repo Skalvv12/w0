@@ -391,16 +391,17 @@ DAILY_QUOTA = DailyIPQuotaManager(default_cap=PUBLIC_DAILY_EPISODE_CAP_DEFAULT, 
 
 
 VIDEO_GALLERY: List[Dict[str, str]] = [
-    # Highlights (12)
+    # Highlights (13)
+    {"id": "W0_launch_master", "cat": "xlaunch", "cat_label": "Highlight", "badge": "OVERVIEW", "badge_cls": "vbadge-blue", "file": "x_launch/W0_launch_master.mp4", "poster": "posters/W0_launch_master_poster.jpg", "title": "W0 Overview", "meta": "12-cube zero-shot smiley, undirected scripted play, official 4-Cube, 8-Cube, and 4x6 benchmarks, zero-shot builds, 16-cube full scramble, and 10 consecutive 8-cube runs."},
     {"id": "W0_post1_showcase", "cat": "xlaunch", "cat_label": "Highlight", "badge": "SHOWCASE", "badge_cls": "vbadge-blue", "file": "x_launch/W0_post1_showcase.mp4", "title": "W0 Capabilities Showcase", "meta": "12-cube smiley, official 4-Cube / 8-Cube / 4x6 benchmarks, zero-shot builds, mid-task poke, and custom 16-cube runs."},
-    {"id": "W0_post2_credibility", "cat": "xlaunch", "cat_label": "Highlight", "badge": "BENCHMARKS", "badge_cls": "vbadge-blue", "file": "x_launch/W0_post2_credibility.mp4", "title": "From Random Play to 8-Seed Results", "meta": "Raw random play training data, official tasks, 10 sequential 8-cube runs (7/10), pale-white planning trails, and scorecard."},
-    {"id": "W0_random_play_montage", "cat": "xlaunch", "cat_label": "Training Data", "badge": "RANDOM PLAY", "badge_cls": "vbadge-blue", "file": "x_launch/W0_random_play_montage_15s.mp4", "title": "Training Data: 15s Random Play Montage", "meta": "Sped-up cuts across real undirected offline OGBench play episodes from 4-Cube, 8-Cube, and 4x6 Lights-Out."},
+    {"id": "W0_post2_credibility", "cat": "xlaunch", "cat_label": "Highlight", "badge": "BENCHMARKS", "badge_cls": "vbadge-blue", "file": "x_launch/W0_post2_credibility.mp4", "title": "From Scripted Play to 8-Seed Results", "meta": "Undirected scripted play training data, official tasks, 10 sequential 8-cube runs (7/10), white planning trails, and scorecard."},
+    {"id": "W0_random_play_montage", "cat": "xlaunch", "cat_label": "Training Data", "badge": "SCRIPTED PLAY", "badge_cls": "vbadge-blue", "file": "x_launch/W0_random_play_montage_15s.mp4", "title": "Training Data: 15s Scripted Play Montage", "meta": "Sped-up cuts across real undirected offline OGBench play episodes from 4-Cube, 8-Cube, and 4x6 Lights-Out."},
     {"id": "W0_x_post1", "cat": "xlaunch", "cat_label": "Highlight", "badge": "COMPACT REEL", "badge_cls": "vbadge-blue", "file": "x_launch/W0_x_post1.mp4", "title": "W0 Compact Overview", "meta": "12-cube smiley, official 4-Cube / 8-Cube / 4x6 tasks, 10 sequential 8-cube runs (7/10), zero-shot structures, and mid-task poke."},
-    {"id": "W0_hero_reel", "cat": "xlaunch", "cat_label": "Highlight", "badge": "OVERVIEW REEL", "badge_cls": "vbadge-blue", "file": "x_launch/W0_hero_reel.mp4", "title": "W0 Overview Reel", "meta": "Zero-shot builds, raw random play training data, official OGBench tasks, and 16-cube scaling."},
-    {"id": "W0_planning_trails", "cat": "xlaunch", "cat_label": "Highlight", "badge": "PLAN TRAILS", "badge_cls": "vbadge-teal", "file": "x_launch/W0_planning_trails.mp4", "title": "Planning Trails", "meta": "Candidate futures evaluated at each planning step — brighter trails reflect higher model confidence."},
+    {"id": "W0_hero_reel", "cat": "xlaunch", "cat_label": "Highlight", "badge": "OVERVIEW REEL", "badge_cls": "vbadge-blue", "file": "x_launch/W0_hero_reel.mp4", "title": "W0 Overview Reel", "meta": "Zero-shot builds, undirected scripted play training data, official OGBench tasks, and 16-cube scaling."},
+    {"id": "W0_planning_trails", "cat": "xlaunch", "cat_label": "Highlight", "badge": "PLAN TRAILS", "badge_cls": "vbadge-teal", "file": "x_launch/W0_planning_trails.mp4", "title": "Planning Trails", "meta": "Candidate futures evaluated at each planning step. Brighter trails reflect higher model confidence."},
     {"id": "X06", "cat": "xlaunch", "cat_label": "Highlight", "badge": "BENCHMARKS", "badge_cls": "vbadge-blue", "file": "x_launch/X06_official_benchmark_showcase.mp4", "title": "Official Benchmark Showcase", "meta": "4-Cube, 8-Cube, and 4x6 Lights-Out rollouts trained from 5M steps of undirected play."},
-    {"id": "X07", "cat": "xlaunch", "cat_label": "Highlight", "badge": "FAILURE MODES", "badge_cls": "vbadge-amber", "file": "x_launch/X07_failure_modes_breakdown.mp4", "title": "Four Failure Modes Breakdown", "meta": "Summary of the 113 failures across 1,200 official episodes: bumps, timeouts, missed grasps, and stalls."},
-    {"id": "X04", "cat": "xlaunch", "cat_label": "Highlight", "badge": "HIGHLIGHT", "badge_cls": "vbadge-blue", "file": "x_launch/X04_random_play_to_mastery.mp4", "title": "From Random Play to Unseen Builds", "meta": "12-cube smiley, raw random play, 3D brick pyramid, and mid-task poke recovery."},
+    {"id": "X07", "cat": "xlaunch", "cat_label": "Highlight", "badge": "FAILURE MODES", "badge_cls": "vbadge-amber", "file": "x_launch/X07_failure_modes_breakdown.mp4", "title": "Four Failure Modes Breakdown", "meta": "Summary of the 113 failures across 1,200 official episodes: bumps, timeouts, blocked swaps, and stalls."},
+    {"id": "X04", "cat": "xlaunch", "cat_label": "Highlight", "badge": "HIGHLIGHT", "badge_cls": "vbadge-blue", "file": "x_launch/X04_random_play_to_mastery.mp4", "title": "From Scripted Play to Unseen Builds", "meta": "12-cube smiley, undirected scripted play, 3D brick pyramid, and mid-task poke recovery."},
     {"id": "X01", "cat": "xlaunch", "cat_label": "Highlight", "badge": "SHOWCASE", "badge_cls": "vbadge-blue", "file": "x_launch/X01_hero_sizzle_50s.mp4", "title": "Full Capabilities Showcase", "meta": "12-cube smiley, multi-tower stacking, 24-move Lights-Out, and poke recovery."},
     {"id": "X03", "cat": "xlaunch", "cat_label": "Highlight", "badge": "4-WAY SPLIT", "badge_cls": "vbadge-teal", "file": "x_launch/X03_zeroshot_generalization_2x2_grid.mp4", "title": "Four Unseen Shapes Side by Side", "meta": "12-cube smiley, twin 3-cube towers, 3D staircase, and 4x6 smiley."},
     {"id": "X02", "cat": "xlaunch", "cat_label": "Highlight", "badge": "7 PASS · 3 FAIL", "badge_cls": "vbadge-amber", "file": "x_launch/X02_credibility_grid_and_failure.mp4", "title": "Sequential Runs & Missed Grasp", "meta": "10 sequential 8-cube test runs (7 solved, 3 failed) alongside a missed-grasp case."},
@@ -416,11 +417,11 @@ VIDEO_GALLERY: List[Dict[str, str]] = [
     {"id": "07", "cat": "zeroshot", "cat_label": "Generalization", "badge": "10 CUBES", "badge_cls": "vbadge-teal", "file": "07_zeroshot_10cube_60fps.mp4", "title": "10 Cubes (Frozen 8-Cube Weights)", "meta": "Frozen 8-cube model solving a 10-cube arrangement directly."},
     {"id": "14", "cat": "zeroshot", "cat_label": "Generalization", "badge": "12 CUBES", "badge_cls": "vbadge-teal", "file": "14_zeroshot_12cube_60fps.mp4", "title": "12 Cubes (Frozen 8-Cube Weights)", "meta": "Frozen 8-cube model solving a 12-cube arrangement directly."},
     {"id": "15", "cat": "zeroshot", "cat_label": "Generalization", "badge": "16 CUBES (2×)", "badge_cls": "vbadge-teal", "file": "15_zeroshot_16cube_60fps.mp4", "title": "16 Cubes (Frozen 8-Cube Weights)", "meta": "Frozen 8-cube weights applied directly to double the training object count."},
-    # Core Tasks & Training Data (19: 00 + 39..41 random play + all 15 Official Tasks T1-T5 across 4-Cube, 8-Cube, 4x6)
-    {"id": "00", "cat": "official", "cat_label": "Training Data", "badge": "RANDOM PLAY", "badge_cls": "vbadge-blue", "file": "00_raw_random_play_8cube_60fps.mp4", "title": "Training Data: Undirected Random Play", "meta": "Raw exploration data with no goals, demonstrations, or task rewards."},
-    {"id": "39", "cat": "official", "cat_label": "Training Data", "badge": "4-CUBE PLAY", "badge_cls": "vbadge-blue", "file": "39_random_play_4cube_15s.mp4", "title": "4-Cube Random Play (15s)", "meta": "Multiple undirected 4-cube play episodes sped up from the official offline dataset."},
-    {"id": "40", "cat": "official", "cat_label": "Training Data", "badge": "8-CUBE PLAY", "badge_cls": "vbadge-blue", "file": "40_random_play_8cube_15s.mp4", "title": "8-Cube Random Play (15s)", "meta": "Multiple undirected 8-cube play episodes sped up: random picks, drops, and toppled stacks."},
-    {"id": "41", "cat": "official", "cat_label": "Training Data", "badge": "4×6 PLAY", "badge_cls": "vbadge-blue", "file": "41_random_play_puzzle4x6_15s.mp4", "title": "4×6 Random Mashing (15s)", "meta": "Multiple undirected 4×6 Lights-Out button-mashing episodes with no puzzle rules or solver."},
+    # Core Tasks & Training Data (19: 00 + 39..41 scripted play + all 15 Official Tasks T1-T5 across 4-Cube, 8-Cube, 4x6)
+    {"id": "00", "cat": "official", "cat_label": "Training Data", "badge": "SCRIPTED PLAY", "badge_cls": "vbadge-blue", "file": "00_raw_random_play_8cube_60fps.mp4", "title": "Training Data: Undirected Scripted Play", "meta": "Undirected exploration data with no goals, demonstrations, or task rewards."},
+    {"id": "39", "cat": "official", "cat_label": "Training Data", "badge": "4-CUBE PLAY", "badge_cls": "vbadge-blue", "file": "39_random_play_4cube_15s.mp4", "title": "4-Cube Scripted Play (15s)", "meta": "Multiple undirected 4-cube play episodes sped up from the official offline dataset."},
+    {"id": "40", "cat": "official", "cat_label": "Training Data", "badge": "8-CUBE PLAY", "badge_cls": "vbadge-blue", "file": "40_random_play_8cube_15s.mp4", "title": "8-Cube Scripted Play (15s)", "meta": "Multiple undirected 8-cube play episodes sped up: undirected picks, drops, and toppled stacks."},
+    {"id": "41", "cat": "official", "cat_label": "Training Data", "badge": "4×6 PLAY", "badge_cls": "vbadge-blue", "file": "41_random_play_puzzle4x6_15s.mp4", "title": "4×6 Scripted Play (15s)", "meta": "Multiple undirected 4×6 Lights-Out button-pressing episodes with no puzzle rules or solver."},
     {"id": "32", "cat": "official", "cat_label": "Official Task", "badge": "4-CUBE · T1", "badge_cls": "vbadge-green", "file": "32_4cube_T1_60fps.mp4", "title": "4-Cube · Task 1", "meta": "Official OGBench Task 1: single-block placement on the 4-cube tabletop."},
     {"id": "33", "cat": "official", "cat_label": "Official Task", "badge": "4-CUBE · T2", "badge_cls": "vbadge-green", "file": "33_4cube_T2_60fps.mp4", "title": "4-Cube · Task 2", "meta": "Official OGBench Task 2: two-block goal placement."},
     {"id": "34", "cat": "official", "cat_label": "Official Task", "badge": "4-CUBE · T3", "badge_cls": "vbadge-green", "file": "34_4cube_T3_60fps.mp4", "title": "4-Cube · Task 3", "meta": "Official OGBench Task 3: three-block rearrangement with neighbor clearance."},
@@ -2357,15 +2358,15 @@ def render_index_html() -> str:
       <span class="tab-sub">8-seed tables &middot; Curves</span>
     </button>
     <button class="tab-btn" id="tab-btn-gallery" data-tab="gallery" role="tab" aria-selected="false">
-      <span class="tab-title">5. Video Demos (53)</span>
-      <span class="tab-sub">All 15 Tasks &middot; Random Play</span>
+      <span class="tab-title">5. Video Demos (54)</span>
+      <span class="tab-sub">All 15 Tasks &middot; Scripted Play</span>
     </button>
   </nav>
 
   <!-- UNIFIED TAB 3 HEADER & MODE SWITCH (2D Instant <-> 3D Robot) -->
   <section class="puzzle-topbar" id="puzzle-topbar">
     <p class="puzzle-hint-bar" id="puzzle-hint-bar">
-      Pressing any button flips itself and its up, down, left, and right neighbors. Click tiles to scramble &mdash; green ring marks W0&rsquo;s optimal next move.
+      Pressing any button flips itself and its up, down, left, and right neighbors. Click tiles to scramble. A green ring marks W0&rsquo;s next move.
     </p>
     <div class="mode-seg" role="group" aria-label="4x6 Lights-Out Mode">
       <button class="mode-btn active" id="btn-pmode-2d" data-pmode="2d">2D Instant</button>
@@ -2563,7 +2564,7 @@ def render_index_html() -> str:
     </div>
   </section>
 
-  <!-- TAB 5: VIDEO DEMOS (53) -->
+  <!-- TAB 5: VIDEO DEMOS (54) -->
   <section class="gallery-workspace" id="gallery-workspace">
     <div class="card">
       <div class="gallery-hero">
@@ -2577,10 +2578,10 @@ def render_index_html() -> str:
         <div>
           <div class="vcard-top" style="margin-bottom:8px;">
             <span class="vcard-cat" id="g-active-cat">Highlight</span>
-            <span class="vbadge vbadge-blue" id="g-active-badge">SHOWCASE</span>
+            <span class="vbadge vbadge-blue" id="g-active-badge">OVERVIEW</span>
           </div>
-          <h2 id="g-active-title" style="margin:0 0 6px; font-size:16px; font-weight:600;">W0 Capabilities Showcase</h2>
-          <p id="g-active-meta" style="margin:0 0 12px; font-size:13px; color:var(--ink-sec);">12-cube smiley, official 4-Cube / 8-Cube / 4x6 benchmarks, zero-shot builds, mid-task poke, and custom 16-cube runs.</p>
+          <h2 id="g-active-title" style="margin:0 0 6px; font-size:16px; font-weight:600;">W0 Overview</h2>
+          <p id="g-active-meta" style="margin:0 0 12px; font-size:13px; color:var(--ink-sec);">12-cube zero-shot smiley, undirected scripted play, official 4-Cube, 8-Cube, and 4x6 benchmarks, zero-shot builds, 16-cube full scramble, and 10 consecutive 8-cube runs.</p>
           <div class="cta-row" style="margin-top:12px;">
             <a class="btn-ghost" id="g-open-link" href="#" target="_blank" rel="noopener" style="text-align:center; flex:1;">Open Full Video &#8599;</a>
           </div>
@@ -2588,8 +2589,8 @@ def render_index_html() -> str:
       </div>
 
       <div class="gfilter-row" id="gfilter-row">
-        <button class="gfilter-btn active" data-gcat="all">All (53)</button>
-        <button class="gfilter-btn" data-gcat="xlaunch">Highlights (12)</button>
+        <button class="gfilter-btn active" data-gcat="all">All (54)</button>
+        <button class="gfilter-btn" data-gcat="xlaunch">Highlights (13)</button>
         <button class="gfilter-btn" data-gcat="zeroshot">Generalization &amp; 3D (11)</button>
         <button class="gfilter-btn" data-gcat="official">Official Tasks &amp; Data (19)</button>
         <button class="gfilter-btn" data-gcat="limits">Limits &amp; Failures (11)</button>
@@ -2722,12 +2723,19 @@ def render_index_html() -> str:
     const fb = document.getElementById("video-fallback");
     const openLink = document.getElementById("g-open-link");
     if (VIDEO_BASE) {{
-      const url = VIDEO_BASE.replace(/\\/$/, "") + "/" + clip.file;
+      const base = VIDEO_BASE.replace(/\\/$/, "");
+      const url = base + "/" + clip.file;
+      if (clip.poster) {{
+        player.poster = base + "/" + clip.poster;
+      }} else {{
+        player.removeAttribute("poster");
+      }}
       player.src = url;
       openLink.href = url;
       openLink.style.display = "inline-block";
       fb.classList.add("hidden");
     }} else {{
+      player.removeAttribute("poster");
       player.removeAttribute("src");
       player.load();
       openLink.style.display = "none";
