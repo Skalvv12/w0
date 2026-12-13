@@ -88,5 +88,4 @@ W0_DEMO_MOCK=1 python app.py   # http://127.0.0.1:7860
 - `modal_ui_app.py`, `requirements.txt`: Modal web deployment wrapper and Python dependencies
 - `results_data.json`, `results/`: per-seed and per-task (`T1–T5`) JSON logs across all 8 evaluation seeds, plus `results/ablation_dqc_object_encoder.json` for the controlled `DQC + W0 Object Encoder` ablation
 - `fig5_controlled_ablation.png`: controlled ablation comparison chart comparing `DQC + W0 Object Encoder` against `W0`
-
-Weights and training code are withheld during active scaling.
+I will publish weights and code later
