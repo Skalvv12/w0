@@ -632,7 +632,9 @@
             }
           },
           "sr_at_1000_mean": 55.75,
-          "sr_at_1000_std": 7.36
+          "sr_at_1000_std": 7.36,
+          "t2_to_t5_sr_mean": 83.75,
+          "t2_to_t5_sr_std": 7.2
         },
         "fixed_3": {
           "n_seeds": 3,
@@ -1203,7 +1205,9 @@
           },
           "sr_at_1500_mean": 13.25,
           "sr_at_2000_mean": 16.25,
-          "sr_at_3000_mean": 26.0
+          "sr_at_3000_mean": 26.0,
+          "t2_to_t5_sr_mean": 11.56,
+          "t2_to_t5_sr_std": 2.29
         },
         "fixed_3": {
           "n_seeds": 3,
@@ -1773,7 +1777,7 @@
       "id": "zs_cube_12_custom",
       "name": "8-Cube Zero-Shot -> 12-Cube (Custom 5-Task)",
       "short_name": "Zero-Shot 12-Cube",
-      "env_name": "cube-duodecuple-custom-v0",
+      "env_name": "cube-duodecuple-play-v0",
       "is_official_ogbench": false,
       "data_label": "0 steps (frozen 8-Cube 5M)",
       "horizon_steps": 2500,
@@ -1928,7 +1932,7 @@
       "id": "zs_cube_16_custom",
       "name": "8-Cube Zero-Shot -> 16-Cube (Custom 5-Task)",
       "short_name": "Zero-Shot 16-Cube",
-      "env_name": "cube-hexadecuple-custom-v0",
+      "env_name": "cube-hexadecuple-play-v0",
       "is_official_ogbench": false,
       "data_label": "0 steps (frozen 8-Cube 5M)",
       "horizon_steps": 3000,
@@ -2117,10 +2121,10 @@
         },
         {
           "progress_pct": 100.0,
-          "kind": "full_eval",
+          "kind": "post_refinement",
           "sr_pct": 92.25,
           "n_episodes": 400,
-          "label": "Final 8-seed eval (N=400)"
+          "label": "Final 8-seed eval after frozen-backbone action-head refinement (N=400)"
         }
       ],
       "train_loss_curve": [

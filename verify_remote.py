@@ -33,10 +33,12 @@ def main():
     post(api_url, token, "/v1/reset", {"session_id": sid, "model": model})
     while step < CAPS[args.env_name] and not solved and not ended:
         t0 = time.perf_counter()
+        # Server masks robot proprioception channels from goal to match OGBench -oraclerep- evaluation goals.
         res = post(api_url, token, "/v1/act", {"session_id": sid, "model": model, "obs": obs.tolist(), "goal": goal.tolist(), "step": step})
         lats.append(res.get("latency_ms", (time.perf_counter() - t0) * 1000.0))
         for act in res["action_chunk"]:
-            obs, _, term, trunc, info = env.step(act)
+            clipped_act = [max(-1.0, min(1.0, float(x))) for x in act]
+            obs, _, term, trunc, info = env.step(clipped_act)
             step += 1
             if float(info.get("success", 0.0)) > 0.5:
                 solved = True
