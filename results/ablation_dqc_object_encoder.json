@@ -19,7 +19,7 @@
       "Model-free DQC (decoupled h=25 action-chunk Q-critic + distilled k=5 policy, Best-of-32 extraction, no world model) equipped with W0's exact permutation-symmetric object-centric encoder.",
       "puzzle-4x6 reached 34,392 steps (35.22M samples) under the 125-minute wall cap; its offline value probe already reached 284/284 (100.0%) exact GF(2) optimal moves.",
       "cube-octuple peaked at 31.33% at 27,013 steps and scored 24.00% at 60,000 steps; both checkpoints are reported transparently.",
-      "Isotropic-encoder DQC variant (pure 3D radial pairwise distances, same k=5 policy): puzzle-4x6 completed 44,871 steps (22.97M samples, batch 512) at 90.67 +/- 4.62% (136/150, T1-T3 = 100%, T4 = 96.67%, T5 = 56.67%) with 284/284 GF(2) offline value probe; cube-octuple completed 60,000 steps (61.44M samples) at 11.33% (17/150).",
+      "Isotropic-encoder DQC variant (same k=5 policy): puzzle-4x6 completed 44,871 steps (22.97M samples, batch 512) at 90.67 +/- 4.62% (136/150, T1-T3 = 100%, T4 = 96.67%, T5 = 56.67%) with 284/284 GF(2) offline value probe; cube-octuple completed 60,000 steps (61.44M samples) at 11.33% (17/150).",
       "DQC here distills a k=5 action-chunk policy, whereas Li et al. report puzzle-4x6 with h_a=1; k=5 lowers DQC by about 15 pp even at 1B steps (68% vs 83%). On puzzle-4x6 the isotropic-encoder DQC is statistically close to W0, with the gap concentrated on the 24-move Task 5 (56.67% vs 75.0%).",
       "The world-model gap holds decisively on 8-Cube, zero-shot cube-count scaling (N = 4, 12, 16), and +15 cm hand-poke recovery.",
       "Seen transitions are not matched: 8-Cube W0 ~96.0M vs DQC 61.4M; puzzle-4x6 W0 ~38.4M vs DQC 35.2M (original encoder) and ~23.0M (isotropic encoder)."
@@ -881,7 +881,7 @@
     },
     "puzzle_4x6_5m_isotropic_encoder_44871": {
       "task": "puzzle_4x6",
-      "object_encoder": "isotropic (pure 3D radial pairwise distances)",
+      "object_encoder": "isotropic",
       "steps_done": 44871,
       "total_samples_seen": 22973952,
       "batch_size": 512,
@@ -1089,7 +1089,7 @@
     },
     "cube_octuple_5m_isotropic_encoder_60000": {
       "task": "cube_octuple",
-      "object_encoder": "isotropic (pure 3D radial pairwise distances)",
+      "object_encoder": "isotropic",
       "steps_done": 60000,
       "total_samples_seen": 61440000,
       "batch_size": 1024,
