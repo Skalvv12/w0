@@ -93,3 +93,5 @@ W0_DEMO_MOCK=1 python app.py   # http://127.0.0.1:7860
 - `fig5_controlled_ablation.png`: controlled ablation comparison chart comparing `DQC + W0 Object Encoder` against `W0`
 
 I'm not publishing the weights and training code yet.
+
+Private W0 v1 source & config archive SHA-256 timestamp (2026-12-13 UTC): 3989a97e49550d588a5dfaea2065356cf5d071b1ba501411f879efef5ce88415
