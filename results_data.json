@@ -18,13 +18,13 @@
     "episodes_per_seed": 50,
     "tasks_per_benchmark": 5,
     "official_benchmarks_episodes": 1200,
-    "note": "3 fixed dev seeds + 5 untouched blind OS-entropy seeds (50 eps/seed, 400 episodes per benchmark; 1,200 official episodes total). W0 ± reflects evaluation-seed rollout spread on one locked checkpoint, whereas DQC/DCRL report spread across multiple trained models. Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "note": "1 locked model, 8 eval seeds (3 fixed dev + 5 untouched blind OS-entropy; 50 eps/seed, 400 episodes per benchmark; 1,200 official episodes total) on unmodified ogbench==1.2.2 using official -oraclerep- goal channels. W0 ± reflects evaluation-seed rollout spread on 1 locked model, whereas DQC/DCRL report spread across multiple trained models. Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
     "total_eval_episodes": 3600
   },
   "models": [
     {
       "id": "cube_4_5m",
-      "name": "4-Cube Manipulation (5M Play)",
+      "name": "4-Cube Manipulation (5M Steps)",
       "short_name": "4-Cube (5M)",
       "env_name": "cube-quadruple-play-v0",
       "is_official_ogbench": true,
@@ -32,7 +32,7 @@
       "horizon_steps": 1000,
       "n_entities": 4,
       "entity_label": "cubes",
-      "baseline_note": "Matches 92% DQC @ 100M with 20x less data (from-scratch 4-Cube control: 90.00%)",
+      "baseline_note": "Matches 92% DQC @ 100M (SHARSA 64-74%, QC-NS 53%, DCRL 37%, NS 27% @ 100M; GCIQL/HIQL 0% @ 5M) with 20x less data; 5M WM-only retrain (reused seed-42 value model): 85.00%; pure isotropic E2E from-scratch: 94.25% (8 seeds)",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -302,7 +302,7 @@
     },
     {
       "id": "cube_4_1m",
-      "name": "4-Cube Manipulation (1M Play)",
+      "name": "4-Cube Manipulation (1M Steps)",
       "short_name": "4-Cube (1M)",
       "env_name": "cube-quadruple-play-v0",
       "is_official_ogbench": true,
@@ -310,7 +310,7 @@
       "horizon_steps": 1000,
       "n_entities": 4,
       "entity_label": "cubes",
-      "baseline_note": "100x less data than 100M DQC (from-scratch final checkpoint; T4 = 50.0%)",
+      "baseline_note": "100x less data than 100M DQC (true E2E from-scratch final checkpoint; T4 = 50.0%)",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -580,7 +580,7 @@
     },
     {
       "id": "cube_8_5m",
-      "name": "8-Cube Manipulation (5M Play)",
+      "name": "8-Cube Manipulation (5M Steps)",
       "short_name": "8-Cube (5M)",
       "env_name": "cube-octuple-play-v0",
       "is_official_ogbench": true,
@@ -588,7 +588,7 @@
       "horizon_steps": 1500,
       "n_entities": 8,
       "entity_label": "cubes",
-      "baseline_note": "vs 34% DQC @ 1B and SHARSA (Park et al., 2025: up to 36% at 100M, 21% at 1B; Li et al., 2026: 34% at 1B; Jeon & Lee, 2026: 15% at 1B), 200x less data; 55.75% @ 1,000 steps",
+      "baseline_note": "vs 34% DQC @ 1B, 18% QC-NS @ 1B, 9% NS @ 1B, 5% DCRL @ 1B, and SHARSA (Park et al., 2025: 36% at 100M, 21% at 1B where HFBC=27%, HIQL=22%; Li et al., 2026: 34% at 1B; Jeon & Lee, 2026: 15% at 1B; 0% at 1M in Park et al., 2025), 200x less data; DQC + W0 object encoder ablation: 24.0% final (31.3% peak) / 11.3% iso; 55.75% @ 1,000 steps",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -872,7 +872,7 @@
     },
     {
       "id": "puzzle_4x6_5m",
-      "name": "4x6 Lights-Out (5M Play)",
+      "name": "4x6 Lights-Out (5M Steps)",
       "short_name": "4x6 Lights-Out (5M)",
       "env_name": "puzzle-4x6-play-v0",
       "is_official_ogbench": true,
@@ -880,7 +880,7 @@
       "horizon_steps": 1000,
       "n_entities": 24,
       "entity_label": "buttons",
-      "baseline_note": "vs 91% n-step TD / 87% DCRL / 83% DQC @ 1B (200x less data); 75.0% on 24-press T5 vs 0%",
+      "baseline_note": "Sits inside the 83-95% 1B flat-MLP frontier (DQC 83%, DCRL 87%, NS 91%, QC-NS 95% [93, 97]; SHARSA 71% / DSHARSA 72%; GCIQL 12% / HIQL 3% @ 5M) using 200x less data; DQC + W0 object encoder ablation (k=5): 90.7% iso (T5 56.7% vs W0 75.0%, 284/284 GF(2)) / 61.3% wall-capped orig",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -1934,7 +1934,7 @@
       "horizon_steps": 3000,
       "n_entities": 16,
       "entity_label": "16 cubes (frozen 8-Cube weights)",
-      "baseline_note": "Matches 16-Cube model fine-tuned on 10M steps (26.00%) on exact same 400 seeds; strict 0/16 T2-T5: 10.94% (35/320), 12.08/16 cubes.",
+      "baseline_note": "27.00% All-5 avg (10.94% strict 0/16 T2-T5, 35/320; T1 starts with 12/16 cubes matched; 12.08/16 avg cubes), matching 10M fine-tuned 16-Cube model (26.00%) on the exact same 400 seeds.",
       "summary": {
         "all": {
           "n_seeds": 8,
