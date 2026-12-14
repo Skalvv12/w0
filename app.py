@@ -1,4 +1,4 @@
-"""W0 Public Hugging Face Space — Interactive OGBench Demo & Sandbox.
+"""W0 Public Hugging Face Space: Interactive OGBench Demo & Sandbox.
 
 Pure-CPU client (no local model weights or proprietary internals):
   - Runs unmodified `ogbench==1.2.2` MuJoCo physics (OSMesa CPU rendering).
@@ -391,11 +391,10 @@ DAILY_QUOTA = DailyIPQuotaManager(default_cap=PUBLIC_DAILY_EPISODE_CAP_DEFAULT, 
 
 
 VIDEO_GALLERY: List[Dict[str, str]] = [
-    # Highlights (13)
+    # Highlights (12)
     {"id": "W0_launch_master", "cat": "xlaunch", "cat_label": "Highlight", "badge": "OVERVIEW", "badge_cls": "vbadge-blue", "file": "x_launch/W0_launch_master.mp4", "poster": "posters/W0_launch_master_poster.jpg", "title": "W0 Overview", "meta": "12-cube zero-shot smiley, undirected scripted play, official 4-Cube, 8-Cube, and 4x6 benchmarks, zero-shot builds, 16-cube full scramble, and 10 consecutive 8-cube runs."},
     {"id": "W0_post1_showcase", "cat": "xlaunch", "cat_label": "Highlight", "badge": "SHOWCASE", "badge_cls": "vbadge-blue", "file": "x_launch/W0_post1_showcase.mp4", "title": "W0 Capabilities Showcase", "meta": "12-cube smiley, official 4-Cube / 8-Cube / 4x6 benchmarks, zero-shot builds, mid-task poke, and custom 16-cube runs."},
     {"id": "W0_post2_credibility", "cat": "xlaunch", "cat_label": "Highlight", "badge": "BENCHMARKS", "badge_cls": "vbadge-blue", "file": "x_launch/W0_post2_credibility.mp4", "title": "From Scripted Play to 8-Seed Results", "meta": "Undirected scripted play training data, official tasks, 10 sequential 8-cube runs (7/10), white planning trails, and scorecard."},
-    {"id": "W0_random_play_montage", "cat": "xlaunch", "cat_label": "Training Data", "badge": "SCRIPTED PLAY", "badge_cls": "vbadge-blue", "file": "x_launch/W0_random_play_montage_15s.mp4", "title": "Training Data: 15s Scripted Play Montage", "meta": "Sped-up cuts across real undirected offline OGBench play episodes from 4-Cube, 8-Cube, and 4x6 Lights-Out."},
     {"id": "W0_x_post1", "cat": "xlaunch", "cat_label": "Highlight", "badge": "COMPACT REEL", "badge_cls": "vbadge-blue", "file": "x_launch/W0_x_post1.mp4", "title": "W0 Compact Overview", "meta": "12-cube smiley, official 4-Cube / 8-Cube / 4x6 tasks, 10 sequential 8-cube runs (7/10), zero-shot structures, and mid-task poke."},
     {"id": "W0_hero_reel", "cat": "xlaunch", "cat_label": "Highlight", "badge": "OVERVIEW REEL", "badge_cls": "vbadge-blue", "file": "x_launch/W0_hero_reel.mp4", "title": "W0 Overview Reel", "meta": "Zero-shot builds, undirected scripted play training data, official OGBench tasks, and 16-cube scaling."},
     {"id": "W0_planning_trails", "cat": "xlaunch", "cat_label": "Highlight", "badge": "PLAN TRAILS", "badge_cls": "vbadge-teal", "file": "x_launch/W0_planning_trails.mp4", "title": "Planning Trails", "meta": "Candidate futures evaluated at each planning step. Brighter trails reflect higher model confidence."},
@@ -405,12 +404,11 @@ VIDEO_GALLERY: List[Dict[str, str]] = [
     {"id": "X01", "cat": "xlaunch", "cat_label": "Highlight", "badge": "SHOWCASE", "badge_cls": "vbadge-blue", "file": "x_launch/X01_hero_sizzle_50s.mp4", "title": "Full Capabilities Showcase", "meta": "12-cube smiley, multi-tower stacking, 24-move Lights-Out, and poke recovery."},
     {"id": "X03", "cat": "xlaunch", "cat_label": "Highlight", "badge": "4-WAY SPLIT", "badge_cls": "vbadge-teal", "file": "x_launch/X03_zeroshot_generalization_2x2_grid.mp4", "title": "Four Unseen Shapes Side by Side", "meta": "12-cube smiley, twin 3-cube towers, 3D staircase, and 4x6 smiley."},
     {"id": "X02", "cat": "xlaunch", "cat_label": "Highlight", "badge": "7 PASS · 3 FAIL", "badge_cls": "vbadge-amber", "file": "x_launch/X02_credibility_grid_and_failure.mp4", "title": "Sequential Runs & Missed Grasp", "meta": "10 sequential 8-cube test runs (7 solved, 3 failed) alongside a missed-grasp case."},
-    # Zero-Shot & 3D Prototype (11)
+    # Zero-Shot & 3D Prototype (10)
     {"id": "28", "cat": "zeroshot", "cat_label": "3D Prototype", "badge": "3D POINT CLOUD", "badge_cls": "vbadge-blue", "file": "28_raw_3d_rgbd_4cube_720p.mp4", "title": "Single-Camera 3D Point-Cloud Prototype", "meta": "Operates on single-camera 3D foreground point clouds and proprioception without object state vectors."},
     {"id": "12", "cat": "zeroshot", "cat_label": "Generalization", "badge": "12 CUBES", "badge_cls": "vbadge-teal", "file": "12_zeroshot_smiley_12cube_60fps.mp4", "title": "12-Cube Smiley", "meta": "Frozen 8-cube weights arranging 12 blocks into an unseen smiling face."},
     {"id": "27", "cat": "zeroshot", "cat_label": "Generalization", "badge": "3D PYRAMID", "badge_cls": "vbadge-teal", "file": "27_zeroshot_8cube_brick_pyramid_60fps.mp4", "title": "Brick Pyramid", "meta": "Three-tier stepped brick pyramid built directly from the frozen 8-cube weights."},
     {"id": "08", "cat": "zeroshot", "cat_label": "Generalization", "badge": "MID-TASK POKE", "badge_cls": "vbadge-teal", "file": "08_handpoke_recovery_8cube_60fps.mp4", "title": "Mid-Task Poke Recovery", "meta": "A placed cube is pushed 15 cm away mid-run; the arm detects the shift and returns it."},
-    {"id": "13", "cat": "zeroshot", "cat_label": "Generalization", "badge": "4×6 SMILEY", "badge_cls": "vbadge-teal", "file": "13_zeroshot_smiley_puzzle4x6_60fps.mp4", "title": "4×6 Smiley Pattern", "meta": "Paints an unseen smiling-face pattern on the 24-switch board in 12 moves."},
     {"id": "11", "cat": "zeroshot", "cat_label": "Generalization", "badge": "8 CUBES", "badge_cls": "vbadge-teal", "file": "11_zeroshot_smiley_8cube_60fps.mp4", "title": "8-Cube Smiley", "meta": "Assembles an 8-cube smiling face from a scattered tabletop."},
     {"id": "16", "cat": "zeroshot", "cat_label": "Generalization", "badge": "TWIN TOWERS", "badge_cls": "vbadge-teal", "file": "16_zeroshot_8cube_twin_3towers_60fps.mp4", "title": "Twin Towers", "meta": "Stacks two three-cube towers taller than any stack in training."},
     {"id": "17", "cat": "zeroshot", "cat_label": "Generalization", "badge": "STAIRCASE", "badge_cls": "vbadge-teal", "file": "17_zeroshot_8cube_staircase_3221_60fps.mp4", "title": "Stepped 3D Staircase", "meta": "Constructs an unseen 3-2-2-1 stepped staircase from scattered blocks."},
@@ -437,8 +435,7 @@ VIDEO_GALLERY: List[Dict[str, str]] = [
     {"id": "38", "cat": "official", "cat_label": "Official Task", "badge": "4×6 · T3", "badge_cls": "vbadge-green", "file": "38_puzzle4x6_T3_60fps.mp4", "title": "4×6 Lights-Out · Task 3", "meta": "Official OGBench Task 3 solved in 12 optimal switch presses."},
     {"id": "05", "cat": "official", "cat_label": "Official Task", "badge": "4×6 · T4", "badge_cls": "vbadge-green", "file": "05_puzzle4x6_T4_16press_60fps.mp4", "title": "4×6 Lights-Out · Task 4", "meta": "Official OGBench Task 4 solved in 16 optimal switch presses."},
     {"id": "06", "cat": "official", "cat_label": "Official Task", "badge": "4×6 · T5", "badge_cls": "vbadge-green", "file": "06_puzzle4x6_T5_24press_60fps.mp4", "title": "4×6 Lights-Out · Task 5", "meta": "Official OGBench Task 5 solved at the maximum 24-move depth."},
-    # Limits, 16-Cube Extension & Failures (11)
-    {"id": "23", "cat": "limits", "cat_label": "16-Cube Extension", "badge": "16 / 16", "badge_cls": "vbadge-blue", "file": "23_16cube_smiley_60fps.mp4", "title": "16-Cube Smiley", "meta": "16-cube model (fine-tuned from the 8-Cube checkpoint on 10M 16-Cube steps) arranging 16 blocks into a smiling face."},
+    # Limits, 16-Cube Extension & Failures (10)
     {"id": "20", "cat": "limits", "cat_label": "16-Cube Extension", "badge": "16 / 16", "badge_cls": "vbadge-blue", "file": "20_16cube_full_scramble_T2_60fps.mp4", "title": "16-Cube Full Scramble", "meta": "16-cube model (fine-tuned from the 8-Cube checkpoint on 10M 16-Cube steps, outside official OGBench) solving a 16-block scramble."},
     {"id": "22", "cat": "limits", "cat_label": "16-Cube Extension", "badge": "16 / 16", "badge_cls": "vbadge-blue", "file": "22_16cube_procedural_unseen_60fps.mp4", "title": "16-Cube Unseen Layout", "meta": "Full 16-cube rearrangement on a randomized unseen flat goal."},
     {"id": "21", "cat": "limits", "cat_label": "16-Cube Extension", "badge": "13 / 16 PARTIAL", "badge_cls": "vbadge-amber", "file": "21_16cube_8towers_T5_60fps.mp4", "title": "16-Cube Eight-Tower Stacking (Partial)", "meta": "Places 13 of 16 blocks before hitting the step limit."},
@@ -552,16 +549,16 @@ class RemotePolicyClient:
         except httpx.HTTPStatusError as exc:
             code = exc.response.status_code if exc.response is not None else 500
             if code == 429:
-                raise SafePolicyError("Rate limit reached — please wait a few seconds and retry.", status_code=429) from None
+                raise SafePolicyError("Rate limit reached. Please wait a few seconds and retry.", status_code=429) from None
             if code in (401, 403):
                 raise SafePolicyError("Remote policy authentication failed.", status_code=code) from None
             if code >= 500:
-                raise SafePolicyError("Remote policy server is warming up or busy — please retry shortly.", status_code=502) from None
+                raise SafePolicyError("Remote policy server is warming up or busy. Please retry shortly.", status_code=502) from None
             raise SafePolicyError("Remote policy rejected the request.", status_code=400) from None
         except httpx.TimeoutException:
-            raise SafePolicyError("Remote policy timed out (cold wake may still be finishing) — please retry.", status_code=504) from None
+            raise SafePolicyError("Remote policy timed out (cold wake may still be finishing). Please retry.", status_code=504) from None
         except httpx.HTTPError:
-            raise SafePolicyError("Could not reach remote policy server — please retry shortly.", status_code=502) from None
+            raise SafePolicyError("Could not reach remote policy server. Please retry shortly.", status_code=502) from None
         except Exception:
             raise SafePolicyError("Unexpected response from remote policy server.", status_code=502) from None
 
@@ -1001,7 +998,7 @@ class RunManager:
         except SafePolicyError as exc:
             run.push({"error": str(exc), "done": True, "solved": False})
         except Exception:
-            run.push({"error": "Simulation error — please reset and try again.", "done": True, "solved": False})
+            run.push({"error": "Simulation error. Please reset and try again.", "done": True, "solved": False})
         finally:
             if client is not None:
                 client.close()
@@ -1360,10 +1357,11 @@ def render_index_html() -> str:
     init_mime = get_initial_preview_mime()
     init_pip_cls = " show" if init_goal_pip else ""
     init_pip_src = f' src="data:{init_mime};base64,{init_goal_pip}"' if init_goal_pip else ""
-    status_label = "Preview" if DEMO_MOCK else ("Live" if POLICY_API_URL else "Setup Needed")
-    status_cls = "pill-mock" if DEMO_MOCK else ("pill-ok" if POLICY_API_URL else "pill-warn")
+    api_ok = _is_api_configured()
+    status_label = "Preview" if DEMO_MOCK else ("Live" if api_ok else "Setup Needed")
+    status_cls = "pill-mock" if DEMO_MOCK else ("pill-ok" if api_ok else "pill-warn")
     banner_html = ""
-    if not DEMO_MOCK and not POLICY_API_URL:
+    if not DEMO_MOCK and not api_ok:
         banner_html = (
             '<div class="setup-banner">Set <code>POLICY_API_URL</code> and '
             '<code>POLICY_API_KEY</code> in Space Settings &rarr; Secrets.</div>'
@@ -1374,7 +1372,7 @@ def render_index_html() -> str:
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>W0 — Live Demo</title>
+<title>W0: Live Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
@@ -2037,7 +2035,7 @@ def render_index_html() -> str:
     vertical-align: middle;
   }}
 
-  /* Tab 4 Results & Seeds — Flat Hairline Editorial Stat Rail (No SaaS Stripe Cards) */
+  /* Tab 4 Results & Seeds: Flat Hairline Editorial Stat Rail (No SaaS Stripe Cards) */
   .results-workspace {{ display: none; }}
   .results-workspace.active {{ display: block; }}
   .rs-cards {{
@@ -2269,6 +2267,15 @@ def render_index_html() -> str:
     font-variant-numeric: tabular-nums;
     margin-top: 2px;
   }}
+  .metric-sub {{
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+    line-height: 1.2;
+  }}
 
   /* Live Perturbation Controls (Tab 2) */
   .chaos-bar {{
@@ -2333,7 +2340,7 @@ def render_index_html() -> str:
   <header>
     <div class="brand">
       <h1>W0</h1>
-      <p>20M-parameter world model trained on Google Colab &middot; Live unmodified OGBench simulation</p>
+      <p>~20M-parameter world model trained on Google Colab &middot; Live unmodified OGBench simulation</p>
     </div>
     <span class="status-pill {status_cls}"><span class="dot"></span>{status_label}</span>
   </header>
@@ -2358,7 +2365,7 @@ def render_index_html() -> str:
       <span class="tab-sub">8-seed tables &middot; Curves</span>
     </button>
     <button class="tab-btn" id="tab-btn-gallery" data-tab="gallery" role="tab" aria-selected="false">
-      <span class="tab-title">5. Video Demos (54)</span>
+      <span class="tab-title">5. Video Demos (51)</span>
       <span class="tab-sub">All 15 Tasks &middot; Scripted Play</span>
     </button>
   </nav>
@@ -2384,7 +2391,7 @@ def render_index_html() -> str:
         <div class="brain-stats">
           <div class="metric-box"><div class="metric-k">Moves</div><div class="metric-v" id="brain-moves">0</div></div>
           <div class="metric-box"><div class="metric-k">Blue On</div><div class="metric-v" id="brain-on">0 / 24</div></div>
-          <div class="metric-box"><div class="metric-k">Latency</div><div class="metric-v" id="brain-lat">&mdash; ms</div></div>
+          <div class="metric-box"><div class="metric-k">Latency</div><div class="metric-v" id="brain-lat">- ms</div></div>
         </div>
         <div class="brain-btn-row">
           <button class="btn-ghost" id="btn-brain-scramble">Scramble</button>
@@ -2392,8 +2399,8 @@ def render_index_html() -> str:
           <button class="btn-ghost" id="btn-brain-clear">Clear</button>
         </div>
         <div class="brain-legend">
-          <span><span class="bleg-dot" style="background:#DC2626;"></span>Red = Off</span>
-          <span><span class="bleg-dot" style="background:#2563EB;"></span>Blue = On</span>
+          <span><span class="bleg-dot" style="background:#DC2626;"></span>Red: Off</span>
+          <span><span class="bleg-dot" style="background:#2563EB;"></span>Blue: On</span>
           <span><span class="bleg-dot" style="background:transparent; border:2.5px solid #10B981;"></span>W0 Next Move</span>
           <span id="brain-status" style="font-weight:600; color:var(--teal);">Click Scramble or any tile</span>
         </div>
@@ -2403,7 +2410,7 @@ def render_index_html() -> str:
 
   <main class="workspace" id="sim-workspace">
     <section class="card">
-      <!-- TAB 1: LIVE TASKS (ALL-TASKS INTERACTIVE RUNNER — 8-CUBE DEFAULT) -->
+      <!-- TAB 1: LIVE TASKS (ALL-TASKS INTERACTIVE RUNNER, 8-CUBE DEFAULT) -->
       <div class="tab-panel active" id="panel-official">
         <p class="section-lbl">Benchmark</p>
         <div class="env-seg" id="env-seg" role="group" aria-label="Official OGBench Benchmark">
@@ -2504,7 +2511,7 @@ def render_index_html() -> str:
     <!-- RIGHT LIVE SIMULATION VIEWPORT -->
     <section class="card">
       <div class="theater-top">
-        <span class="run-title" id="run-title">Ready &mdash; Choose a task or custom layout</span>
+        <span class="run-title" id="run-title">Ready: Choose a task or custom layout</span>
         <span class="success-badge" id="success-badge">Ready</span>
       </div>
 
@@ -2526,7 +2533,7 @@ def render_index_html() -> str:
       <div class="metrics-bar">
         <div class="metric-box"><div class="metric-k">Step</div><div class="metric-v" id="m-step">0 / 1500</div></div>
         <div class="metric-box"><div class="metric-k">Progress</div><div class="metric-v" id="m-matched">0 / 8</div></div>
-        <div class="metric-box"><div class="metric-k">Latency</div><div class="metric-v" id="m-lat">&mdash; ms</div></div>
+        <div class="metric-box"><div class="metric-k">Plan (8 steps)</div><div class="metric-v" id="m-lat">- ms</div><div class="metric-sub" id="m-lat-step">- ms/step</div></div>
         <div class="metric-box"><div class="metric-k">Noise</div><div class="metric-v" id="m-sigma">0.00 cm</div></div>
       </div>
 
@@ -2548,11 +2555,11 @@ def render_index_html() -> str:
   <section class="results-workspace" id="results-workspace">
     <div class="card">
       <div class="rs-cards">
-        <div class="rs-card"><div class="rs-val">92.25%</div><div class="rs-name">4-Cube (5M)</div><div class="rs-sub">&plusmn; 3.11% &middot; 8 seeds</div></div>
-        <div class="rs-card"><div class="rs-val">89.75%</div><div class="rs-name">4-Cube (1.0M)</div><div class="rs-sub">&plusmn; 1.28% &middot; Task 4 = 50%</div></div>
-        <div class="rs-card em"><div class="rs-val">87.00%</div><div class="rs-name">8-Cube (5M)</div><div class="rs-sub">&plusmn; 5.76% &middot; 55.8% at 1k steps</div></div>
-        <div class="rs-card em"><div class="rs-val">92.50%</div><div class="rs-name">4&times;6 Lights-Out</div><div class="rs-sub">&plusmn; 3.16% &middot; 284/284 exact moves</div></div>
-        <div class="rs-card am"><div class="rs-val">26.00%</div><div class="rs-name">16-Cube Model (10M)</div><div class="rs-sub">12.15/16 avg &middot; custom</div></div>
+        <div class="rs-card"><div class="rs-val">92.3%</div><div class="rs-name">4-Cube (5M)</div><div class="rs-sub">&plusmn; 3.1% &middot; 8 seeds</div></div>
+        <div class="rs-card"><div class="rs-val">89.8%</div><div class="rs-name">4-Cube (1.0M)</div><div class="rs-sub">&plusmn; 1.3% &middot; Task 4: 50%</div></div>
+        <div class="rs-card em"><div class="rs-val">87.0%</div><div class="rs-name">8-Cube (5M)</div><div class="rs-sub">&plusmn; 5.8% &middot; 55.8% at 1k steps</div></div>
+        <div class="rs-card em"><div class="rs-val">92.5%</div><div class="rs-name">4&times;6 Lights-Out</div><div class="rs-sub">&plusmn; 3.2% &middot; 284/284 exact moves</div></div>
+        <div class="rs-card am"><div class="rs-val">26.0%</div><div class="rs-name">16-Cube Model (10M)</div><div class="rs-sub">11.6% full scramble &middot; 12.2/16 avg</div></div>
       </div>
 
       <p class="section-lbl">Per-Seed Breakdown (8 Seeds &middot; Tasks 1&ndash;5)</p>
@@ -2564,7 +2571,7 @@ def render_index_html() -> str:
     </div>
   </section>
 
-  <!-- TAB 5: VIDEO DEMOS (54) -->
+  <!-- TAB 5: VIDEO DEMOS (51) -->
   <section class="gallery-workspace" id="gallery-workspace">
     <div class="card">
       <div class="gallery-hero">
@@ -2589,11 +2596,11 @@ def render_index_html() -> str:
       </div>
 
       <div class="gfilter-row" id="gfilter-row">
-        <button class="gfilter-btn active" data-gcat="all">All (54)</button>
-        <button class="gfilter-btn" data-gcat="xlaunch">Highlights (13)</button>
-        <button class="gfilter-btn" data-gcat="zeroshot">Generalization &amp; 3D (11)</button>
+        <button class="gfilter-btn active" data-gcat="all">All (51)</button>
+        <button class="gfilter-btn" data-gcat="xlaunch">Highlights (12)</button>
+        <button class="gfilter-btn" data-gcat="zeroshot">Generalization &amp; 3D (10)</button>
         <button class="gfilter-btn" data-gcat="official">Official Tasks &amp; Data (19)</button>
-        <button class="gfilter-btn" data-gcat="limits">Limits &amp; Failures (11)</button>
+        <button class="gfilter-btn" data-gcat="limits">Limits &amp; Failures (10)</button>
       </div>
       <div class="vgrid" id="video-grid"></div>
     </div>
@@ -2669,7 +2676,7 @@ def render_index_html() -> str:
     const hintBar = document.getElementById("puzzle-hint-bar");
     if (hintBar && isPuzzle) {{
       hintBar.textContent = state.puzzleMode === "2d"
-        ? "Pressing any button flips itself and its up, down, left, and right neighbors. Click tiles to scramble — green ring marks W0's optimal next move."
+        ? "Pressing any button flips itself and its up, down, left, and right neighbors. Click tiles to scramble. A green ring marks W0's next move."
         : "Click tiles below to set a target pattern, then run the 3D robot.";
     }}
 
@@ -2788,7 +2795,7 @@ def render_index_html() -> str:
     if (!state.activeRunId) {{
       document.getElementById("m-step").textContent = `0 / ${{m.cap}}`;
       document.getElementById("m-matched").textContent = `0 / ${{m.tot}}`;
-      document.getElementById("run-title").textContent = `Ready — ${{m.label}} · Task ${{state.taskId}}`;
+      document.getElementById("run-title").textContent = `Ready: ${{m.label}} · Task ${{state.taskId}}`;
     }}
   }}
   document.querySelectorAll("#env-seg .env-seg-btn").forEach(btn => {{
@@ -3101,7 +3108,10 @@ def render_index_html() -> str:
   function applyFrameTelemetry(d) {{
     document.getElementById("m-step").textContent = `${{d.step}} / ${{d.max_steps}}`;
     document.getElementById("m-matched").textContent = `${{d.matched}} / ${{d.total}}`;
-    document.getElementById("m-lat").textContent = d.latency_ms > 0 ? `${{d.latency_ms.toFixed(1)}} ms` : "— ms";
+    const latMs = Number(d.latency_ms || 0);
+    document.getElementById("m-lat").textContent = latMs > 0 ? `${{latMs.toFixed(1)}} ms` : "- ms";
+    const latStepEl = document.getElementById("m-lat-step");
+    if (latStepEl) latStepEl.textContent = latMs > 0 ? `${{(latMs / 8).toFixed(1)}} ms/step` : "- ms/step";
     document.getElementById("m-sigma").textContent = `${{Number(d.sigma_cm || 0).toFixed(2)}} cm`;
     if (d.poke_event) showToast(d.poke_event);
     if (d.solved) {{
@@ -3515,8 +3525,8 @@ def render_index_html() -> str:
         const split = (s.split || "").toLowerCase() === "fixed" ? "Fixed" : "Held-out";
         const sr = Number(s.sr_pct).toFixed(1);
         const pt = s.per_task || {{}};
-        const tCells = ["T1", "T2", "T3", "T4", "T5"].map(k => pt[k] !== undefined ? `${{Number(pt[k]).toFixed(0)}}%` : "—");
-        const solvedStr = s.n_solved !== undefined && s.n_eps !== undefined ? `${{s.n_solved}}/${{s.n_eps}}` : "—";
+        const tCells = ["T1", "T2", "T3", "T4", "T5"].map(k => pt[k] !== undefined ? `${{Number(pt[k]).toFixed(0)}}%` : "-");
+        const solvedStr = s.n_solved !== undefined && s.n_eps !== undefined ? `${{s.n_solved}}/${{s.n_eps}}` : "-";
         return `<tr><td><code>${{s.seed}}</code></td><td>${{split}}</td><td style="font-weight:700; color:var(--blue);">${{sr}}% <span style="font-weight:400; color:var(--muted);">(${{solvedStr}})</span></td><td>${{tCells.join(" / ")}}</td></tr>`;
       }}).join("");
       const sumAll = (m.summary && m.summary.all) || {{}};
@@ -3570,10 +3580,10 @@ def render_index_html() -> str:
       box.className = "rs-curve-box";
       const legendParts = [
         `Final 8-seed: ${{Number(finalSr || 0).toFixed(2)}}%`,
-        "solid = eval success",
+        "solid line: eval success",
       ];
-      if (probePts.length) legendParts.push("diamonds = sub-probes");
-      if (tl.length > 1) legendParts.push("dashed = relative loss");
+      if (probePts.length) legendParts.push("diamonds: sub-probes");
+      if (tl.length > 1) legendParts.push("dashed line: relative loss");
       const noteHtml = cv.note ? `<div class="sub" style="margin:6px 0 0;">${{cv.note}}</div>` : "";
       box.innerHTML = `<h4>${{cv.label}}</h4>
         <div class="sub">${{legendParts.join(" &middot; ")}}</div>
@@ -3592,7 +3602,7 @@ def render_index_html() -> str:
     if (litCount === 0) {{
       brain.bestBtn = -1;
       brain.rankings = new Array(24).fill(0);
-      document.getElementById("brain-status").textContent = brain.moves > 0 ? `Solved in ${{brain.moves}} moves` : "Board clear — click Scramble";
+      document.getElementById("brain-status").textContent = brain.moves > 0 ? `Solved in ${{brain.moves}} moves` : "Board clear: click Scramble";
       renderBrainSvg();
       return null;
     }}

@@ -17,20 +17,20 @@
     "episodes_per_seed": 50,
     "tasks_per_benchmark": 5,
     "official_benchmarks_episodes": 1200,
-    "note": "3 fixed dev seeds + 5 untouched blind OS-entropy seeds (50 eps/seed, 400 episodes per benchmark; 1,200 official episodes total). W0 \u00b1 reflects evaluation-seed rollout spread on one locked checkpoint, whereas DQC/DCRL report spread across multiple trained models. Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "note": "1 locked model, 8 eval seeds (3 fixed and 5 held-out random seeds, 50 episodes per seed, 400 episodes per benchmark, 1,200 official episodes total) on unmodified ogbench==1.2.2 using official -oraclerep- goal channels. W0 ± reflects evaluation-seed rollout spread on 1 locked model, whereas DQC/DCRL report spread across multiple trained models. Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
     "total_eval_episodes": 3600
   },
   "benchmark": {
     "id": "zs_cube_16_custom",
     "name": "8-Cube Zero-Shot -> 16-Cube (Custom 5-Task)",
     "short_name": "Zero-Shot 16-Cube",
-    "env_name": "cube-hexadecuple-custom-v0",
+    "env_name": "cube-hexadecuple-play-v0",
     "is_official_ogbench": false,
     "data_label": "0 steps (frozen 8-Cube 5M)",
     "horizon_steps": 3000,
     "n_entities": 16,
     "entity_label": "16 cubes (frozen 8-Cube weights)",
-    "baseline_note": "Matches 16-Cube model fine-tuned on 10M steps (26.00%) on exact same 400 seeds; strict 0/16 T2-T5: 10.94% (35/320), 12.08/16 cubes.",
+    "baseline_note": "27.00% All-5 avg (10.94% strict 0/16 T2-T5, 35/320; T1 starts with 12/16 cubes matched; 12.08/16 avg cubes), matching 10M fine-tuned 16-Cube model (26.00%) on the exact same 400 seeds.",
     "summary": {
       "all": {
         "n_seeds": 8,
