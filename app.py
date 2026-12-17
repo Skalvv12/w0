@@ -3,7 +3,7 @@
 Pure-CPU client (no local model weights or proprietary internals):
   - Runs unmodified `ogbench==1.2.2` MuJoCo physics (OSMesa CPU rendering).
   - Queries the remote action-only policy endpoint (`POST /v1/reset`, `POST /v1/act`, `POST /v1/puzzle_hint`).
-  - Enforces a 5-episode/day IP cap and 300-episode/day global public cap, with silent `X-Access-Token` exemption for configured `REVIEWER_KEYS`.
+  - Enforces a 3-episode/day IP cap and 150-episode/day global public cap, with silent `X-Access-Token` exemption for configured `REVIEWER_KEYS`.
   - Streams live JPEG frames + official `info["success"]` telemetry over SSE.
   - Supports `W0_DEMO_MOCK=1` for local CPU UI verification.
 """
@@ -17,6 +17,7 @@ import json
 import math
 import os
 import queue
+import re
 import threading
 import time
 import urllib.parse
@@ -68,8 +69,8 @@ VIDEO_DIR: Optional[Path] = (
     else ((APP_DIR / "videos").resolve() if (APP_DIR / "videos").is_dir() else None)
 )
 DEMO_MOCK = os.environ.get("W0_DEMO_MOCK", "0").strip().lower() in ("1", "true", "yes")
-PUBLIC_DAILY_EPISODE_CAP_DEFAULT = 5
-PUBLIC_GLOBAL_DAILY_CAP = 300
+PUBLIC_DAILY_EPISODE_CAP_DEFAULT = 3
+PUBLIC_GLOBAL_DAILY_CAP = 150
 _RAPID_DUPLICATE_WINDOW_S = 3.0
 _V1_MAX_BODY_BYTES = 65536
 
@@ -195,11 +196,11 @@ def _load_results_data() -> Dict[str, Any]:
             return json.loads(RESULTS_DATA_PATH.read_text(encoding="utf-8"))
         except Exception:
             pass
-    return {"models": [], "training_curves": []}
+    return {"models": []}
 
 
 # ---------------------------------------------------------------------------
-# Silent Reviewer Auth (`REVIEWER_KEYS` / `X-Access-Token`) & 5-Ep/Day IP Cap
+# Silent Reviewer Auth (`REVIEWER_KEYS` / `X-Access-Token`) & 3-Ep/Day IP Cap
 # ---------------------------------------------------------------------------
 def _clean_access_token(raw: Optional[str]) -> Optional[str]:
     if not isinstance(raw, str):
@@ -271,7 +272,7 @@ def _extract_client_ip(xff_header: Optional[str], fallback_host: Optional[str]) 
 
 
 class DailyIPQuotaManager:
-    """Thread-safe UTC-daily public episode limiter (default: 5 runs/IP/day and 300 runs/day globally).
+    """Thread-safe UTC-daily public episode limiter (default: 3 runs/IP/day and 150 runs/day globally).
 
     Supports an optional persistent key-value `store` (e.g. `modal.Dict`) so daily public quotas survive
     scale-to-zero container sleeps, with automatic in-memory fallback when running outside Modal or in tests.
@@ -1019,7 +1020,7 @@ def handle_start_run(
     client_ip: str,
     raw_access_token: Optional[str] = None,
 ) -> Tuple[Dict[str, Any], int]:
-    """Validate rollout request, enforce 5-ep/day IP & 300-ep/day global public caps with silent reviewer exemption, and launch."""
+    """Validate rollout request, enforce 3-ep/day IP & 150-ep/day global public caps with silent reviewer exemption, and launch."""
     if not isinstance(body, dict):
         return {"error": "Invalid rollout parameters."}, 400
     try:
@@ -1191,6 +1192,72 @@ def _extract_v1_reviewer_token(
     return presented
 
 
+_V1_CHECKPOINT_ID_MAP: Dict[str, str] = {
+    "4cube": "w0-4cube",
+    "8cube": "w0-8cube",
+    "puzzle4x6": "w0-puzzle4x6",
+}
+_V1_CHECKPOINT_ALIAS_TO_MODEL: Dict[str, str] = {
+    "4cube": "4cube",
+    "w0-4cube": "4cube",
+    "8cube": "8cube",
+    "w0-8cube": "8cube",
+    "puzzle4x6": "puzzle4x6",
+    "w0-puzzle4x6": "puzzle4x6",
+}
+_SAFE_CKPT_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+_SAFE_CKPT_SHA_RE = re.compile(r"^[0-9a-fA-F]{6,64}$")
+
+
+def _resolve_mock_v1_model(body: Dict[str, Any], *, is_puzzle_hint: bool = False) -> Optional[str]:
+    raw_ckpt = body.get("checkpoint")
+    raw_pin = body.get("pin_checkpoint")
+    if raw_ckpt is not None and raw_pin is not None:
+        if not isinstance(raw_ckpt, str) or not isinstance(raw_pin, str) or raw_ckpt != raw_pin:
+            return None
+    eff_ckpt = raw_ckpt if raw_ckpt is not None else raw_pin
+    if is_puzzle_hint:
+        if eff_ckpt is not None:
+            if not isinstance(eff_ckpt, str) or _V1_CHECKPOINT_ALIAS_TO_MODEL.get(eff_ckpt) != "puzzle4x6":
+                return None
+        return "puzzle4x6"
+    raw_model = body.get("model")
+    if eff_ckpt is not None:
+        if not isinstance(eff_ckpt, str) or eff_ckpt not in _V1_CHECKPOINT_ALIAS_TO_MODEL:
+            return None
+        pinned = _V1_CHECKPOINT_ALIAS_TO_MODEL[eff_ckpt]
+        if raw_model is not None and (not isinstance(raw_model, str) or raw_model != pinned):
+            return None
+        return pinned
+    if not isinstance(raw_model, str) or raw_model not in _V1_CHECKPOINT_ID_MAP:
+        return None
+    return raw_model
+
+
+def _extract_safe_provenance(data: Dict[str, Any], headers: Any) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    cid = data.get("checkpoint_id") or (headers.get("x-w0-checkpoint-id") if headers is not None else None)
+    csha = data.get("checkpoint_sha") or (headers.get("x-w0-checkpoint-sha") if headers is not None else None)
+    if isinstance(cid, str) and _SAFE_CKPT_ID_RE.match(cid.strip()):
+        out["checkpoint_id"] = cid.strip()
+    if isinstance(csha, str) and _SAFE_CKPT_SHA_RE.match(csha.strip()):
+        out["checkpoint_sha"] = csha.strip().lower()
+    return out
+
+
+def _v1_provenance_headers(payload: Any, code: int) -> Dict[str, str]:
+    if code != 200 or not isinstance(payload, dict):
+        return {}
+    hdrs: Dict[str, str] = {}
+    cid = payload.get("checkpoint_id")
+    csha = payload.get("checkpoint_sha")
+    if isinstance(cid, str) and _SAFE_CKPT_ID_RE.match(cid):
+        hdrs["X-W0-Checkpoint-Id"] = cid
+    if isinstance(csha, str) and _SAFE_CKPT_SHA_RE.match(csha):
+        hdrs["X-W0-Checkpoint-Sha"] = csha
+    return hdrs
+
+
 def handle_v1_proxy(
     endpoint: str,
     body: Any,
@@ -1213,16 +1280,35 @@ def handle_v1_proxy(
 
     if DEMO_MOCK:
         if endpoint == "/v1/reset":
-            return {"ok": True}, 200
+            mid = _resolve_mock_v1_model(body, is_puzzle_hint=False)
+            if mid is None:
+                return {"detail": "Invalid request."}, 400
+            return {"ok": True, "checkpoint_id": _V1_CHECKPOINT_ID_MAP[mid], "checkpoint_sha": "000000000000"}, 200
         if endpoint == "/v1/act":
-            return {"action_chunk": [[0.0, 0.0, 0.0, 0.0, 0.0] for _ in range(8)], "latency_ms": 8.4}, 200
+            mid = _resolve_mock_v1_model(body, is_puzzle_hint=False)
+            if mid is None:
+                return {"detail": "Invalid request."}, 400
+            return {
+                "action_chunk": [[0.0, 0.0, 0.0, 0.0, 0.0] for _ in range(8)],
+                "latency_ms": 8.4,
+                "checkpoint_id": _V1_CHECKPOINT_ID_MAP[mid],
+                "checkpoint_sha": "000000000000",
+            }, 200
+        mid = _resolve_mock_v1_model(body, is_puzzle_hint=True)
+        if mid is None:
+            return {"detail": "Invalid request."}, 400
         try:
             cur = _validate_24_bits(body.get("cur_lights"), "cur_lights")
             goal = _validate_24_bits(body.get("goal_lights"), "goal_lights")
         except ValueError:
             return {"detail": "Invalid request."}, 400
         res = mock_puzzle_hint(cur, goal)
-        return {"best_button": int(res["best_button"]), "rankings": list(res["rankings"])}, 200
+        return {
+            "best_button": int(res["best_button"]),
+            "rankings": list(res["rankings"]),
+            "checkpoint_id": _V1_CHECKPOINT_ID_MAP[mid],
+            "checkpoint_sha": "000000000000",
+        }, 200
 
     inproc = _get_policy_backend()
     if inproc is not None:
@@ -1255,14 +1341,15 @@ def handle_v1_proxy(
             return {"detail": "Invalid upstream response."}, 502
         if not isinstance(data, dict):
             return {"detail": "Invalid upstream response."}, 502
+        prov = _extract_safe_provenance(data, resp.headers)
         if endpoint == "/v1/reset":
-            return {"ok": bool(data.get("ok", True))}, 200
+            return {"ok": bool(data.get("ok", True)), **prov}, 200
         if endpoint == "/v1/act":
             chunk = data.get("action_chunk")
             if not isinstance(chunk, list) or not chunk:
                 return {"detail": "Invalid upstream response."}, 502
             lat = float(data.get("latency_ms", (time.perf_counter() - t0) * 1000.0))
-            return {"action_chunk": chunk, "latency_ms": round(lat, 3)}, 200
+            return {"action_chunk": chunk, "latency_ms": round(lat, 3), **prov}, 200
         best_btn = data.get("best_button")
         rankings = data.get("rankings")
         if (
@@ -1273,7 +1360,7 @@ def handle_v1_proxy(
             or len(rankings) != 24
         ):
             return {"detail": "Invalid upstream response."}, 502
-        return {"best_button": best_btn, "rankings": rankings}, 200
+        return {"best_button": best_btn, "rankings": rankings, **prov}, 200
 
     safe_err = {
         400: "Invalid request.",
@@ -2362,7 +2449,7 @@ def render_index_html() -> str:
     </button>
     <button class="tab-btn" id="tab-btn-results" data-tab="results" role="tab" aria-selected="false">
       <span class="tab-title">4. Results &amp; Seeds</span>
-      <span class="tab-sub">8-seed tables &middot; Curves</span>
+      <span class="tab-sub">8-seed tables &middot; Tasks 1&ndash;5</span>
     </button>
     <button class="tab-btn" id="tab-btn-gallery" data-tab="gallery" role="tab" aria-selected="false">
       <span class="tab-title">5. Video Demos (51)</span>
@@ -2566,8 +2653,10 @@ def render_index_html() -> str:
       <div class="gfilter-row" id="rs-model-tabs" style="margin-bottom:8px;"></div>
       <div class="rs-tbl-wrap" id="rs-tbl-wrap">Loading seed tables&hellip;</div>
 
-      <p class="section-lbl" style="margin-top:18px;">Training Progression</p>
-      <div class="rs-curves" id="rs-curves"></div>
+      <div id="rs-curves-wrap" style="display:none;">
+        <p class="section-lbl" style="margin-top:18px;">Training Progression</p>
+        <div class="rs-curves" id="rs-curves"></div>
+      </div>
     </div>
   </section>
 
@@ -3543,9 +3632,11 @@ def render_index_html() -> str:
     }});
     if (models.length) renderSeeds(0);
 
+    const curvesWrap = document.getElementById("rs-curves-wrap");
     const curves = Array.isArray(payload.training_curves) ? payload.training_curves : [];
     const COLORS = ["#2563EB", "#10B981", "#0891B2", "#D97706"];
     curvesEl.innerHTML = "";
+    if (curvesWrap) curvesWrap.style.display = curves.length > 0 ? "" : "none";
     curves.forEach((cv, ci) => {{
       const ms = cv.eval_milestones || [];
       const tl = cv.train_loss_curve || cv.loss_curve || [];
@@ -3774,7 +3865,7 @@ try:
             auth_header=request.headers.get("authorization"),
             access_token_header=request.headers.get("x-access-token"),
         )
-        return JSONResponse(payload, status_code=code)
+        return JSONResponse(payload, status_code=code, headers=_v1_provenance_headers(payload, code))
 
     @app.post("/v1/act")
     async def v1_act_proxy_route(request: Request) -> JSONResponse:
@@ -3788,7 +3879,7 @@ try:
             auth_header=request.headers.get("authorization"),
             access_token_header=request.headers.get("x-access-token"),
         )
-        return JSONResponse(payload, status_code=code)
+        return JSONResponse(payload, status_code=code, headers=_v1_provenance_headers(payload, code))
 
     @app.post("/v1/puzzle_hint")
     async def v1_puzzle_hint_proxy_route(request: Request) -> JSONResponse:
@@ -3802,7 +3893,7 @@ try:
             auth_header=request.headers.get("authorization"),
             access_token_header=request.headers.get("x-access-token"),
         )
-        return JSONResponse(payload, status_code=code)
+        return JSONResponse(payload, status_code=code, headers=_v1_provenance_headers(payload, code))
 
     @app.get("/api/results_data")
     def results_data_route() -> Dict[str, Any]:
@@ -3916,8 +4007,8 @@ class _LocalHTTPHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def _send_json(self, obj: Any, status: int = 200) -> None:
-        self._send_bytes(json.dumps(obj).encode("utf-8"), "application/json; charset=utf-8", status=status)
+    def _send_json(self, obj: Any, status: int = 200, extra: Optional[Dict[str, str]] = None) -> None:
+        self._send_bytes(json.dumps(obj).encode("utf-8"), "application/json; charset=utf-8", status=status, extra=extra)
 
     def _read_json(self) -> Dict[str, Any]:
         n = int(self.headers.get("Content-Length", "0"))
@@ -4030,7 +4121,7 @@ class _LocalHTTPHandler(BaseHTTPRequestHandler):
                 auth_header=self.headers.get("Authorization"),
                 access_token_header=self.headers.get("X-Access-Token"),
             )
-            self._send_json(payload, status=code)
+            self._send_json(payload, status=code, extra=_v1_provenance_headers(payload, code))
             return
         if p == "/api/gf2_count":
             body = self._read_json()

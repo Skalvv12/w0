@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "model_name": "W0",
-  "title": "W0 Verified 8-Seed Results & Real Logged Training Progression",
+  "title": "W0 Verified 8-Seed Evaluation Results",
   "protocol": {
     "fixed_seeds": [
       42,
@@ -18,7 +18,7 @@
     "episodes_per_seed": 50,
     "tasks_per_benchmark": 5,
     "official_benchmarks_episodes": 1200,
-    "note": "1 locked model, 8 eval seeds (3 fixed and 5 held-out random seeds, 50 episodes per seed, 400 episodes per benchmark, 1,200 official episodes total) on unmodified ogbench==1.2.2 using official -oraclerep- goal channels. W0 ± reflects evaluation-seed rollout spread on 1 locked model, whereas DQC/DCRL report spread across multiple trained models. Each seed entry, confidence interval, and training-curve point comes directly from logged evaluation and training runs.",
+    "note": "1 locked model, 8 eval seeds (3 fixed and 5 held-out random seeds, 50 episodes per seed, 400 episodes per benchmark, 1,200 official episodes total) on unmodified ogbench==1.2.2 using official -oraclerep- goal channels. W0 ± reflects evaluation-seed rollout spread on 1 locked model, whereas DQC/DCRL report spread across multiple trained models. Each seed entry and confidence interval comes directly from logged evaluation runs.",
     "total_eval_episodes": 3600
   },
   "models": [
@@ -32,7 +32,7 @@
       "horizon_steps": 1000,
       "n_entities": 4,
       "entity_label": "cubes",
-      "baseline_note": "Matches 92% DQC @ 100M (SHARSA 64-74%, QC-NS 53%, DCRL 37%, NS 27% @ 100M; GCIQL/HIQL 0% @ 5M) with 20x less data; 5M WM-only retrain (reused seed-42 value model): 85.00%; pure isotropic E2E from-scratch: 94.25% (8 seeds)",
+      "baseline_note": "Matches 92% DQC at 100M (SHARSA 64% in Li et al., 2026 and 74% in Jeon & Lee, 2026, QC-NS 53%, DCRL 37%, NS 27% at 100M, GCIQL/HIQL 0% at 5M) using 20x less data. 5M world-model-only retrain reusing the cached seed-42 value model: 85.00%; pure isotropic end-to-end from-scratch: 94.25% (8 seeds).",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -310,7 +310,7 @@
       "horizon_steps": 1000,
       "n_entities": 4,
       "entity_label": "cubes",
-      "baseline_note": "100x less data than 100M DQC (true E2E from-scratch final checkpoint; T4 = 50.0%)",
+      "baseline_note": "100x less data than 100M DQC (true end-to-end from-scratch final checkpoint, Task 4 at 50.0%).",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -588,7 +588,7 @@
       "horizon_steps": 1500,
       "n_entities": 8,
       "entity_label": "cubes",
-      "baseline_note": "vs 34% DQC @ 1B, 18% QC-NS @ 1B, 9% NS @ 1B, 5% DCRL @ 1B, and SHARSA (Park et al., 2025: 36% at 100M, 21% at 1B where HFBC=27%, HIQL=22%; Li et al., 2026: 34% at 1B; Jeon & Lee, 2026: 15% at 1B; 0% at 1M in Park et al., 2025), 200x less data; DQC + W0 object encoder ablation: 24.0% final (31.3% peak) / 11.3% iso; 55.75% @ 1,000 steps",
+      "baseline_note": "Versus 1B baselines using 200x less data: DQC 34%, QC-NS 18%, NS 9%, DCRL 5%, and SHARSA (21% in Park et al., 2025 alongside HFBC 27% and HIQL 22%, 34% in Li et al., 2026, 15% in Jeon & Lee, 2026). Versus 100M SHARSA using 20x less data: 36% in Park et al. (2025), while all 9 methods scored 0% at 1M. In-house DQC + W0 object encoder ablation at 5M: 24.0% orig final (31.3% peak) and 11.3% iso. W0 scores 55.75% when truncated at 1,000 steps.",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -882,7 +882,7 @@
       "horizon_steps": 1000,
       "n_entities": 24,
       "entity_label": "buttons",
-      "baseline_note": "Sits inside the 83-95% 1B flat-MLP frontier (DQC 83%, DCRL 87%, NS 91%, QC-NS 95% [93, 97]; SHARSA 71% / DSHARSA 72%; GCIQL 12% / HIQL 3% @ 5M) using 200x less data; DQC + W0 object encoder ablation (k=5): 90.7% iso (T5 56.7% vs W0 75.0%, 284/284 GF(2)) / 61.3% wall-capped orig",
+      "baseline_note": "Matches the 83% to 95% 1B flat-MLP frontier (DQC 83%, DCRL 87%, NS 91%, QC-NS 95% [93, 97], SHARSA 71%, DSHARSA 72% at 1B, GCIQL 12% and HIQL 3% at 5M) using 200x less data. In-house DQC + W0 object encoder ablation (action chunk length 5): 90.7% iso (Task 5 at 56.7% vs W0 75.0%, 284/284 offline GF(2)) and 61.3% wall-capped orig.",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -1156,11 +1156,11 @@
       "short_name": "16-Cube (10M Fine-Tuned)",
       "env_name": "cube-hexadecuple-play-v0",
       "is_official_ogbench": false,
-      "data_label": "10M custom undirected scripted play (fine-tuned from 8-Cube checkpoint; outside official OGBench)",
+      "data_label": "10M custom undirected scripted play (fine-tuned from 8-Cube checkpoint, outside official OGBench)",
       "horizon_steps": 3000,
       "n_entities": 16,
       "entity_label": "cubes",
-      "baseline_note": "Custom stress frontier fine-tuned from 8-Cube; 12.15/16 cubes matched across 400 episodes",
+      "baseline_note": "Custom stress frontier fine-tuned from the 8-Cube checkpoint on 10M custom play steps: 12.15/16 cubes matched across 400 episodes.",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -1473,7 +1473,7 @@
       "horizon_steps": 500,
       "n_entities": 2,
       "entity_label": "2 cubes (frozen 8-Cube weights)",
-      "baseline_note": "Official OGBench zero-shot transfer; strict 0/2 T2-T5: 94.38% (302/320).",
+      "baseline_note": "Official OGBench zero-shot transfer from frozen 8-Cube weights; Full Scramble Tasks 2 to 5 (0/2 initially matched): 94.38% (302/320).",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -1628,7 +1628,7 @@
       "horizon_steps": 1000,
       "n_entities": 4,
       "entity_label": "4 cubes (frozen 8-Cube weights)",
-      "baseline_note": "Matches/edges dedicated 4-Cube specialist (92.25%) zero-shot; strict 0/4 T2-T5: 92.19% (295/320).",
+      "baseline_note": "Zero-shot transfer from frozen 8-Cube weights edges dedicated 4-Cube specialist (92.25%); Full Scramble Tasks 2 to 5 (0/4 initially matched in official OGBench): 92.19% (295/320).",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -1783,7 +1783,7 @@
       "horizon_steps": 2500,
       "n_entities": 12,
       "entity_label": "12 cubes (frozen 8-Cube weights)",
-      "baseline_note": "Custom 5-task OGBench-parity suite; strict 0/12 T2-T5: 53.75% (172/320), 10.71/12 mean cubes.",
+      "baseline_note": "Custom 5-task OGBench-parity suite; Full Scramble Tasks 2 to 5 (0/12 initially matched): 53.75% (172/320), 10.71/12 mean cubes matched.",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -1938,7 +1938,7 @@
       "horizon_steps": 3000,
       "n_entities": 16,
       "entity_label": "16 cubes (frozen 8-Cube weights)",
-      "baseline_note": "27.00% All-5 avg (10.94% strict 0/16 T2-T5, 35/320; T1 starts with 12/16 cubes matched; 12.08/16 avg cubes), matching 10M fine-tuned 16-Cube model (26.00%) on the exact same 400 seeds.",
+      "baseline_note": "27.00% overall across 5 tasks (Full Scramble Tasks 2 to 5 at 10.94%, 35/320, Task 1 starts with 12/16 cubes matched, 12.08/16 mean cubes), matching the 10M fine-tuned 16-Cube model (26.00%) on the exact same 400 seeds.",
       "summary": {
         "all": {
           "n_seeds": 8,
@@ -2082,699 +2082,6 @@
           }
         }
       ]
-    }
-  ],
-  "training_curves": [
-    {
-      "id": "cube_4",
-      "label": "4-Cube Manipulation (5M)",
-      "data_label": "5M pure offline play",
-      "final_sr_pct": 92.25,
-      "eval_milestones": [
-        {
-          "progress_pct": 7.5,
-          "kind": "probe",
-          "sr_pct": 90.0,
-          "n_episodes": 10,
-          "label": "Small progress probe (N=10)"
-        },
-        {
-          "progress_pct": 25.0,
-          "kind": "full_eval",
-          "sr_pct": 93.33,
-          "n_episodes": 300,
-          "label": "Intermediate 6-seed eval (N=300)"
-        },
-        {
-          "progress_pct": 50.0,
-          "kind": "full_eval",
-          "sr_pct": 87.33,
-          "n_episodes": 300,
-          "label": "Intermediate 6-seed eval (N=300)"
-        },
-        {
-          "progress_pct": 100.0,
-          "kind": "full_eval",
-          "sr_pct": 85.67,
-          "n_episodes": 300,
-          "label": "Intermediate 6-seed eval (N=300)"
-        },
-        {
-          "progress_pct": 100.0,
-          "kind": "post_refinement",
-          "sr_pct": 92.25,
-          "n_episodes": 400,
-          "label": "Final 8-seed eval after frozen-backbone action-head refinement (N=400)"
-        }
-      ],
-      "train_loss_curve": [
-        {
-          "progress_pct": 0.0,
-          "rel_loss": 1.0
-        },
-        {
-          "progress_pct": 0.5,
-          "rel_loss": 0.1494
-        },
-        {
-          "progress_pct": 2.5,
-          "rel_loss": 0.1023
-        },
-        {
-          "progress_pct": 5.0,
-          "rel_loss": 0.0949
-        },
-        {
-          "progress_pct": 7.5,
-          "rel_loss": 0.0925
-        },
-        {
-          "progress_pct": 10.0,
-          "rel_loss": 0.0914
-        },
-        {
-          "progress_pct": 12.5,
-          "rel_loss": 0.0892
-        },
-        {
-          "progress_pct": 15.0,
-          "rel_loss": 0.0875
-        },
-        {
-          "progress_pct": 17.5,
-          "rel_loss": 0.0792
-        },
-        {
-          "progress_pct": 20.0,
-          "rel_loss": 0.0794
-        },
-        {
-          "progress_pct": 22.5,
-          "rel_loss": 0.0839
-        },
-        {
-          "progress_pct": 25.0,
-          "rel_loss": 0.0833
-        },
-        {
-          "progress_pct": 27.5,
-          "rel_loss": 0.0822
-        },
-        {
-          "progress_pct": 30.0,
-          "rel_loss": 0.0769
-        },
-        {
-          "progress_pct": 32.5,
-          "rel_loss": 0.0821
-        },
-        {
-          "progress_pct": 35.0,
-          "rel_loss": 0.0862
-        },
-        {
-          "progress_pct": 37.5,
-          "rel_loss": 0.0791
-        },
-        {
-          "progress_pct": 40.0,
-          "rel_loss": 0.0721
-        },
-        {
-          "progress_pct": 42.5,
-          "rel_loss": 0.0793
-        },
-        {
-          "progress_pct": 45.0,
-          "rel_loss": 0.0764
-        },
-        {
-          "progress_pct": 47.5,
-          "rel_loss": 0.0714
-        },
-        {
-          "progress_pct": 50.0,
-          "rel_loss": 0.0783
-        },
-        {
-          "progress_pct": 52.5,
-          "rel_loss": 0.0739
-        },
-        {
-          "progress_pct": 55.0,
-          "rel_loss": 0.0733
-        },
-        {
-          "progress_pct": 57.5,
-          "rel_loss": 0.0719
-        },
-        {
-          "progress_pct": 60.0,
-          "rel_loss": 0.0725
-        },
-        {
-          "progress_pct": 62.5,
-          "rel_loss": 0.0791
-        },
-        {
-          "progress_pct": 65.0,
-          "rel_loss": 0.0771
-        },
-        {
-          "progress_pct": 67.5,
-          "rel_loss": 0.0731
-        },
-        {
-          "progress_pct": 70.0,
-          "rel_loss": 0.0775
-        },
-        {
-          "progress_pct": 72.5,
-          "rel_loss": 0.0696
-        },
-        {
-          "progress_pct": 75.0,
-          "rel_loss": 0.0696
-        },
-        {
-          "progress_pct": 77.5,
-          "rel_loss": 0.072
-        },
-        {
-          "progress_pct": 80.0,
-          "rel_loss": 0.0763
-        },
-        {
-          "progress_pct": 82.5,
-          "rel_loss": 0.0743
-        },
-        {
-          "progress_pct": 85.0,
-          "rel_loss": 0.0697
-        },
-        {
-          "progress_pct": 87.5,
-          "rel_loss": 0.0719
-        },
-        {
-          "progress_pct": 90.0,
-          "rel_loss": 0.0719
-        },
-        {
-          "progress_pct": 92.5,
-          "rel_loss": 0.067
-        },
-        {
-          "progress_pct": 95.0,
-          "rel_loss": 0.0737
-        },
-        {
-          "progress_pct": 97.5,
-          "rel_loss": 0.0705
-        },
-        {
-          "progress_pct": 100.0,
-          "rel_loss": 0.0656
-        }
-      ],
-      "companion_1m": {
-        "label": "4-Cube Manipulation (1M From Scratch)",
-        "final_sr_pct": 89.75,
-        "eval_milestones": [
-          {
-            "progress_pct": 10.0,
-            "kind": "probe",
-            "sr_pct": 90.0,
-            "n_episodes": 10,
-            "label": "Early sub-probe (N=10)"
-          },
-          {
-            "progress_pct": 100.0,
-            "kind": "full_eval",
-            "sr_pct": 89.75,
-            "n_episodes": 400,
-            "label": "Final 8-seed eval (N=400)"
-          }
-        ],
-        "train_loss_curve": [
-          {
-            "progress_pct": 0.0,
-            "rel_loss": 1.0
-          },
-          {
-            "progress_pct": 0.7,
-            "rel_loss": 0.175
-          },
-          {
-            "progress_pct": 3.3,
-            "rel_loss": 0.1059
-          },
-          {
-            "progress_pct": 6.7,
-            "rel_loss": 0.1041
-          },
-          {
-            "progress_pct": 10.0,
-            "rel_loss": 0.0958
-          },
-          {
-            "progress_pct": 13.3,
-            "rel_loss": 0.0927
-          },
-          {
-            "progress_pct": 16.7,
-            "rel_loss": 0.0876
-          },
-          {
-            "progress_pct": 20.0,
-            "rel_loss": 0.091
-          },
-          {
-            "progress_pct": 23.3,
-            "rel_loss": 0.0985
-          },
-          {
-            "progress_pct": 26.7,
-            "rel_loss": 0.0882
-          },
-          {
-            "progress_pct": 30.0,
-            "rel_loss": 0.079
-          },
-          {
-            "progress_pct": 33.3,
-            "rel_loss": 0.0812
-          },
-          {
-            "progress_pct": 36.7,
-            "rel_loss": 0.0902
-          },
-          {
-            "progress_pct": 40.0,
-            "rel_loss": 0.0794
-          },
-          {
-            "progress_pct": 43.3,
-            "rel_loss": 0.0761
-          },
-          {
-            "progress_pct": 46.7,
-            "rel_loss": 0.0859
-          },
-          {
-            "progress_pct": 50.0,
-            "rel_loss": 0.0804
-          },
-          {
-            "progress_pct": 53.3,
-            "rel_loss": 0.0849
-          },
-          {
-            "progress_pct": 56.7,
-            "rel_loss": 0.0843
-          },
-          {
-            "progress_pct": 60.0,
-            "rel_loss": 0.0792
-          },
-          {
-            "progress_pct": 63.3,
-            "rel_loss": 0.073
-          },
-          {
-            "progress_pct": 66.7,
-            "rel_loss": 0.0808
-          },
-          {
-            "progress_pct": 70.0,
-            "rel_loss": 0.0713
-          },
-          {
-            "progress_pct": 73.3,
-            "rel_loss": 0.0769
-          },
-          {
-            "progress_pct": 76.7,
-            "rel_loss": 0.0725
-          },
-          {
-            "progress_pct": 80.0,
-            "rel_loss": 0.0745
-          },
-          {
-            "progress_pct": 83.3,
-            "rel_loss": 0.0745
-          },
-          {
-            "progress_pct": 86.7,
-            "rel_loss": 0.0751
-          },
-          {
-            "progress_pct": 90.0,
-            "rel_loss": 0.0749
-          },
-          {
-            "progress_pct": 93.3,
-            "rel_loss": 0.072
-          },
-          {
-            "progress_pct": 96.7,
-            "rel_loss": 0.073
-          },
-          {
-            "progress_pct": 100.0,
-            "rel_loss": 0.0779
-          }
-        ]
-      }
-    },
-    {
-      "id": "cube_8",
-      "label": "8-Cube Manipulation (5M)",
-      "data_label": "5M pure offline play",
-      "final_sr_pct": 87.0,
-      "eval_milestones": [
-        {
-          "progress_pct": 6.0,
-          "kind": "probe",
-          "sr_pct": 90.0,
-          "n_episodes": 10,
-          "label": "Small progress probe (N=10)"
-        },
-        {
-          "progress_pct": 21.2,
-          "kind": "full_eval",
-          "sr_pct": 66.0,
-          "n_episodes": 50,
-          "label": "Intermediate eval (N=50)"
-        },
-        {
-          "progress_pct": 50.0,
-          "kind": "full_eval",
-          "sr_pct": 77.0,
-          "n_episodes": 300,
-          "label": "Intermediate 6-seed eval (N=300)"
-        },
-        {
-          "progress_pct": 100.0,
-          "kind": "full_eval",
-          "sr_pct": 84.67,
-          "n_episodes": 300,
-          "label": "Intermediate 6-seed eval (N=300)"
-        },
-        {
-          "progress_pct": 100.0,
-          "kind": "full_eval",
-          "sr_pct": 87.0,
-          "n_episodes": 400,
-          "label": "Final 8-seed eval (N=400)"
-        }
-      ],
-      "train_loss_curve": [
-        {
-          "progress_pct": 0.0,
-          "rel_loss": 1.0
-        },
-        {
-          "progress_pct": 0.4,
-          "rel_loss": 0.1123
-        },
-        {
-          "progress_pct": 2.0,
-          "rel_loss": 0.0775
-        },
-        {
-          "progress_pct": 4.0,
-          "rel_loss": 0.0811
-        },
-        {
-          "progress_pct": 6.0,
-          "rel_loss": 0.0657
-        },
-        {
-          "progress_pct": 8.0,
-          "rel_loss": 0.0703
-        },
-        {
-          "progress_pct": 10.0,
-          "rel_loss": 0.0669
-        },
-        {
-          "progress_pct": 12.0,
-          "rel_loss": 0.0668
-        },
-        {
-          "progress_pct": 14.0,
-          "rel_loss": 0.0649
-        },
-        {
-          "progress_pct": 16.0,
-          "rel_loss": 0.0633
-        },
-        {
-          "progress_pct": 18.0,
-          "rel_loss": 0.0653
-        },
-        {
-          "progress_pct": 20.0,
-          "rel_loss": 0.0663
-        },
-        {
-          "progress_pct": 22.0,
-          "rel_loss": 0.0613
-        },
-        {
-          "progress_pct": 24.0,
-          "rel_loss": 0.0601
-        },
-        {
-          "progress_pct": 26.0,
-          "rel_loss": 0.0602
-        },
-        {
-          "progress_pct": 28.0,
-          "rel_loss": 0.0587
-        },
-        {
-          "progress_pct": 30.0,
-          "rel_loss": 0.0613
-        },
-        {
-          "progress_pct": 32.0,
-          "rel_loss": 0.0588
-        },
-        {
-          "progress_pct": 34.0,
-          "rel_loss": 0.0586
-        },
-        {
-          "progress_pct": 36.0,
-          "rel_loss": 0.0591
-        },
-        {
-          "progress_pct": 38.0,
-          "rel_loss": 0.058
-        },
-        {
-          "progress_pct": 40.0,
-          "rel_loss": 0.0572
-        },
-        {
-          "progress_pct": 42.0,
-          "rel_loss": 0.0561
-        },
-        {
-          "progress_pct": 44.0,
-          "rel_loss": 0.0567
-        },
-        {
-          "progress_pct": 46.0,
-          "rel_loss": 0.0567
-        },
-        {
-          "progress_pct": 48.0,
-          "rel_loss": 0.0557
-        },
-        {
-          "progress_pct": 50.0,
-          "rel_loss": 0.0518
-        },
-        {
-          "progress_pct": 52.0,
-          "rel_loss": 0.0591
-        },
-        {
-          "progress_pct": 54.0,
-          "rel_loss": 0.0516
-        },
-        {
-          "progress_pct": 56.0,
-          "rel_loss": 0.0546
-        },
-        {
-          "progress_pct": 58.0,
-          "rel_loss": 0.0535
-        },
-        {
-          "progress_pct": 60.0,
-          "rel_loss": 0.0551
-        },
-        {
-          "progress_pct": 62.0,
-          "rel_loss": 0.0547
-        },
-        {
-          "progress_pct": 64.0,
-          "rel_loss": 0.0585
-        },
-        {
-          "progress_pct": 66.0,
-          "rel_loss": 0.0577
-        },
-        {
-          "progress_pct": 68.0,
-          "rel_loss": 0.0551
-        },
-        {
-          "progress_pct": 70.0,
-          "rel_loss": 0.0613
-        },
-        {
-          "progress_pct": 72.0,
-          "rel_loss": 0.0558
-        },
-        {
-          "progress_pct": 74.0,
-          "rel_loss": 0.0525
-        },
-        {
-          "progress_pct": 76.0,
-          "rel_loss": 0.0517
-        },
-        {
-          "progress_pct": 78.0,
-          "rel_loss": 0.0534
-        },
-        {
-          "progress_pct": 80.0,
-          "rel_loss": 0.0516
-        },
-        {
-          "progress_pct": 82.0,
-          "rel_loss": 0.0601
-        },
-        {
-          "progress_pct": 84.0,
-          "rel_loss": 0.0497
-        },
-        {
-          "progress_pct": 86.0,
-          "rel_loss": 0.0534
-        },
-        {
-          "progress_pct": 88.0,
-          "rel_loss": 0.0565
-        },
-        {
-          "progress_pct": 90.0,
-          "rel_loss": 0.0516
-        },
-        {
-          "progress_pct": 92.0,
-          "rel_loss": 0.0518
-        },
-        {
-          "progress_pct": 94.0,
-          "rel_loss": 0.0529
-        },
-        {
-          "progress_pct": 96.0,
-          "rel_loss": 0.0519
-        },
-        {
-          "progress_pct": 98.0,
-          "rel_loss": 0.0509
-        },
-        {
-          "progress_pct": 100.0,
-          "rel_loss": 0.0521
-        }
-      ]
-    },
-    {
-      "id": "puzzle_4x6",
-      "label": "4x6 Lights-Out (5M)",
-      "data_label": "5M pure offline play",
-      "final_sr_pct": 92.5,
-      "eval_milestones": [
-        {
-          "progress_pct": 5.0,
-          "kind": "probe",
-          "sr_pct": 100.0,
-          "n_episodes": 10,
-          "label": "Small progress probe (N=10)"
-        },
-        {
-          "progress_pct": 25.0,
-          "kind": "full_eval",
-          "sr_pct": 88.0,
-          "n_episodes": 50,
-          "label": "Intermediate eval (N=50)"
-        },
-        {
-          "progress_pct": 55.2,
-          "kind": "full_eval",
-          "sr_pct": 92.0,
-          "n_episodes": 50,
-          "label": "Intermediate eval (N=50)"
-        },
-        {
-          "progress_pct": 100.0,
-          "kind": "full_eval",
-          "sr_pct": 92.5,
-          "n_episodes": 400,
-          "label": "Final 8-seed eval (N=400)"
-        }
-      ],
-      "train_loss_curve": []
-    },
-    {
-      "id": "cube_16",
-      "label": "16-Cube Extension (10M Fine-Tune from 8-Cube)",
-      "data_label": "Fine-tuned from 8-Cube checkpoint on 10M custom undirected play",
-      "final_sr_pct": 26.0,
-      "note": "Fine-tuned from the 8-Cube checkpoint on 10M custom 16-Cube steps; normalized scratch loss curve omitted.",
-      "eval_milestones": [
-        {
-          "progress_pct": 6.0,
-          "kind": "probe",
-          "sr_pct": 60.0,
-          "n_episodes": 10,
-          "label": "Small progress probe (N=10)"
-        },
-        {
-          "progress_pct": 30.0,
-          "kind": "probe",
-          "sr_pct": 65.0,
-          "n_episodes": 20,
-          "label": "Small progress probe (N=20)"
-        },
-        {
-          "progress_pct": 100.0,
-          "kind": "probe",
-          "sr_pct": 85.0,
-          "n_episodes": 20,
-          "label": "Small progress probe (N=20)"
-        },
-        {
-          "progress_pct": 100.0,
-          "kind": "full_eval",
-          "sr_pct": 26.0,
-          "n_episodes": 400,
-          "label": "Final 8-seed eval (N=400)"
-        }
-      ],
-      "train_loss_curve": []
     }
   ]
 }
